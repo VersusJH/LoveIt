@@ -8,7 +8,8 @@
 	border-radius: 7px;
 }
 
-[theme="dark"] .header-title a, .single-title a{
+[theme="dark"] .header-title a,
+.single-title a {
 	color: $single-link-color-dark !important;
 }
 
@@ -19,11 +20,12 @@
 .single .content img {
 	border-radius: 15px;
 	align: center;
+	width: 70%;
 }
 
 .single .content figcaption {
 	color: $single-link-color-dark !important;
-	font-style:italic;
+	font-style: italic;
 	font-weight: bold;
 }
 
