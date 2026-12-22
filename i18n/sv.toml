@@ -3,6 +3,9 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ===
+[skipToContent]
+other = "Hoppa till huvudinnehållet"
+
 [backToTop]
 other = "Till toppen"
 
@@ -43,6 +46,18 @@ other = "Välj språk"
 
 [switchTheme]
 other = "Byt tema"
+
+[themeAuto]
+other = "Automatiskt"
+
+[themeLight]
+other = "Ljust"
+
+[themeDark]
+other = "Mörkt"
+
+[menu]
+other = "Meny"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -51,20 +66,53 @@ other = "Drivs av {{ .Hugo }} | Tema – {{ .Theme }}"
 # === partials/footer.html ===
 
 # === partials/comment.html ===
-[valineLang]
-other = "sv"
-
-[valinePlaceholder]
-other = "Din kommentar …"
-
-[facebookLanguageCode]
-other = "sv_SE"
-
 [giscusLang]
 other = "sv"
 
 [walineLang]
-other = "sv"
+other = "en"
+
+[twikooLang]
+other = "en"
+
+[twikooComment]
+other = "Din kommentar"
+
+[twikooLike]
+other = "Gilla"
+
+[twikooDislike]
+other = "Ogilla"
+
+[twikooReply]
+other = "Svara"
+
+[twikooDelete]
+other = "Ta bort"
+
+[twikooMarkdown]
+other = "Markdown stöds"
+
+[mastodonPrompt]
+other = "Svara på {{ .Post }} från ett Mastodon-konto eller ett annat Fediverse-konto för att kommentera."
+
+[mastodonPost]
+other = "det här inlägget"
+
+[mastodonLoading]
+other = "Läser in kommentarer…"
+
+[mastodonEmpty]
+other = "Inga kommentarer än."
+
+[mastodonError]
+other = "Kommentarerna kunde inte läsas in."
+
+[mastodonSensitive]
+other = "Känsligt innehåll"
+
+[mastodonAttachment]
+other = "Bilaga"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -83,11 +131,20 @@ other = "Avbryt"
 [noResultsFound]
 other = "Inga resultat hittades"
 
-[lunrLanguageCode]
-other = "sv"
+[searchResults]
+other = "Sökresultat"
+
+[searchSlashShortcut]
+other = "Tryck på / för att öppna sökningen"
 
 [copyToClipboard]
 other = "Kopiera till urklipp"
+
+[codeLineNumbers]
+other = "Radnummer"
+
+[codeWrap]
+other = "Radbrytning"
 
 [cookieconsentMessage]
 other = "Denna webbplats använder cookies för att förbättra din upplevelse."
@@ -97,6 +154,21 @@ other = "Jag förstår!"
 
 [cookieconsentLink]
 other = "Läs mer"
+
+[zoomIn]
+other = "Zooma in"
+
+[zoomOut]
+other = "Zooma ut"
+
+[resetZoom]
+other = "Återställ zoom"
+
+[mapZoomHint]
+other = "Använd {{ .Key }} + rullning för att zooma kartan"
+
+[mapMoveHint]
+other = "Använd två fingrar för att flytta kartan"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -134,14 +206,23 @@ other = "Uppdaterad {{ .Date }}"
 [readMarkdown]
 other = "Läs Markdown"
 
+[originallyPublishedAt]
+other = "Ursprungligen publicerad på {{ .Link }}"
+
 [back]
 other = "Tillbaka"
 
 [home]
 other = "Hem"
 
+[pages]
+other = "Sidor"
+
 [readMore]
 other = "Läs mer"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -161,6 +242,9 @@ other = "Sammanfattning"
 
 [info]
 other = "Info"
+
+[todo]
+other = "Att göra"
 
 [tip]
 other = "Tips"
@@ -203,3 +287,10 @@ other = "BORTTAGEN"
 [deprecated]
 other = "FÖRÅLDRAD"
 # === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Markerad"
+
+[taskUnchecked]
+other = "Inte markerad"

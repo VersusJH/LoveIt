@@ -1,135 +1,169 @@
-# LoveIt 主题 | Hugo
+<h1 align="center">
+  <img src="exampleSite/assets/images/loveit-animated.svg" alt="LoveIt 主题 | Hugo" width="560">
+</h1>
 
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/dillonzq/LoveIt?style=flat-square)](https://github.com/dillonzq/LoveIt/releases)
-[![Hugo](https://img.shields.io/badge/Hugo-%5E0.128.0-ff4088?style=flat-square&logo=hugo)](https://gohugo.io/)
-[![License](https://img.shields.io/github/license/dillonzq/LoveIt?style=flat-square)](https://github.com/dillonzq/LoveIt/blob/master/LICENSE)
-[![Netlify Status](https://api.netlify.com/api/v1/badges/e60303f2-862c-4342-bf59-7c9adb10812e/deploy-status)](https://app.netlify.com/sites/hugo-loveit/deploys)
-[![CI](https://github.com/dillonzq/LoveIt/actions/workflows/ci.yml/badge.svg?event=push)](https://github.com/dillonzq/LoveIt/actions/workflows/ci.yml)
-[![Nightly](https://github.com/dillonzq/LoveIt/actions/workflows/nightly.yml/badge.svg?branch=master&event=schedule)](https://github.com/dillonzq/LoveIt/actions/workflows/nightly.yml)
+<div align="center">
 
-[English README](https://github.com/dillonzq/LoveIt/blob/master/README.md) | 简体中文说明
+[English](README.md) | 简体中文
 
-> [LoveIt](https://github.com/dillonzq/LoveIt) 是一个**简洁**、**优雅**且**高效**的 [Hugo](https://gohugo.io/) 博客主题。
+**写下所想，读到所爱。**<br>
+一个简洁、优雅且高效的 [Hugo](https://gohugo.io/) 主题
 
-它的原型基于 [LeaveIt 主题](https://github.com/liuzc/LeaveIt) 和 [KeepIt 主题](https://github.com/Fastbyte01/KeepIt)。
+[![Release](https://img.shields.io/github/v/release/dillonzq/LoveIt?style=flat&logo=github&logoColor=white&labelColor=334155&label=Release&color=2563eb)](https://github.com/dillonzq/LoveIt/releases)
+[![Hugo](https://img.shields.io/badge/Hugo-0.146.0%2B-db2777?style=flat&logo=hugo&logoColor=white&labelColor=334155)](https://gohugo.io/)
+[![License](https://img.shields.io/github/license/dillonzq/LoveIt?style=flat&logo=opensourceinitiative&logoColor=white&labelColor=334155&label=License&color=7c3aed)](https://github.com/dillonzq/LoveIt/blob/master/LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/dillonzq/LoveIt/ci.yml?style=flat&logo=githubactions&logoColor=white&labelColor=334155&label=CI&branch=master&event=push)](https://github.com/dillonzq/LoveIt/actions/workflows/ci.yml)
+[![Nightly](https://img.shields.io/github/actions/workflow/status/dillonzq/LoveIt/nightly.yml?style=flat&logo=githubactions&logoColor=white&labelColor=334155&label=Nightly&branch=master&event=schedule)](https://github.com/dillonzq/LoveIt/actions/workflows/nightly.yml)
+[![Netlify](https://img.shields.io/netlify/e60303f2-862c-4342-bf59-7c9adb10812e?style=flat&logo=netlify&logoColor=white&labelColor=334155&label=Netlify)](https://app.netlify.com/sites/hugo-loveit/deploys)
+[![Lighthouse](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmetrics.hugoloveit.com%2Flighthouse%2Fsummary.json&query=%24%5B%27lighthouse%27%2C%27lighthouseDesktop%27%5D%5B0%5D.scores.performance&style=flat&logo=lighthouse&logoColor=white&labelColor=334155&label=Lighthouse&color=16a34a "首页 Lighthouse 性能评分（移动端、桌面端）")](https://metrics.hugoloveit.com/zh-cn/)
 
-由于三个主题外观的相似性，如果你对于它们的不同之处有疑问，请阅读 [为什么选择 LoveIt](#为什么选择-LoveIt)，以便你能选择最适合你的一个。
+[预览](https://hugoloveit.com/zh-cn/) · [亮点](#为什么选择-loveit) · **[快速开始](#快速开始)** · [文档](https://hugoloveit.com/zh-cn/categories/documentation/)
 
-![Hugo 主题 LoveIt](https://github.com/dillonzq/LoveIt/raw/master/images/Apple-Devices-Preview.png)
+</div>
 
-## 主题[预览](https://hugoloveit.com/zh-cn/)
-
-为了直观地浏览主题特性，这里有一个基于 **LoveIt** 主题渲染的 [预览网站](https://hugoloveit.com/zh-cn/)。
+<p align="center">
+  <a href="https://hugoloveit.com/zh-cn/">
+    <img src="images/Apple-Devices-Preview.png" alt="LoveIt 在桌面、平板和手机上的显示效果" width="800">
+  </a>
+</p>
 
 ## 为什么选择 LoveIt
 
-相较于 LeaveIt 主题 和 KeepIt 主题，LoveIt 主题主要有以下修改
+* **开箱即用**。支持多语言建站、文章归档、站内搜索、社交分享和多种评论系统。
+* **技术写作**。直接在 Markdown 中写代码、列公式、画流程图，读者还能一键复制代码。
+* **阅读舒适**。清晰的标题层级和恰当的留白，让文章在手机和桌面上都易读。支持深色模式和代码高亮，目录随阅读进度自动展开。
+* **性能优先**。响应式图片和按需加载的脚本让页面打开更快。
+* **面向 AI**。支持多语言 [`llms.txt`](https://llmstxt.org/) 和 Markdown 输出，方便 AI 智能体查找和阅读内容。
+* **易于扩展**。在自己的网站中自定义样式、覆盖模板或添加短代码，无需修改主题源码。
 
-* 自定义**标题栏**
-* 自定义**CSS 样式**
-* 焕然一新的**主页**，已经兼容最新版 Hugo
-* 大量的**样式细节调整**，包括颜色、字体大小、边距、代码预览样式
-* 可读性更强的**深色模式**
-* 一些美观的 **CSS 动画**
-* 易用和自动展开的**文章目录**
-* 支持更多的**社交链接**、**网站分享**和**评论系统**
-* 支持基于 [Lunr.js](https://lunrjs.com/) 或 [algolia](https://www.algolia.com/) 的**搜索**
-* 一键**复制代码**到剪贴板
-* 支持基于 **[Font Awesome](https://fontawesome.com/) 图标**的扩展 Markdown 语法
-* 支持**上标注释**的扩展 Markdown 语法
-* 支持**分数**的扩展 Markdown 语法
-* 支持基于 [KaTeX](https://katex.org/) 的**数学公式**
-* 支持基于 [mermaid](https://github.com/mermaid-js/mermaid) 的**图表**生成功能
-* 支持基于 [ECharts](https://echarts.apache.org/) 的**交互式数据可视化**生成功能
-* 支持基于 [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js) 的 **Mapbox** 地图显示功能
-* 支持基于 [APlayer](https://github.com/MoePlayer/APlayer) 和 [MetingJS](https://github.com/metowolf/MetingJS) 的内嵌**音乐播放器**
-* 支持内嵌 **Bilibili** 视频
-* 支持多种**注释**的 shortcode
-* 支持自定义样式的 shortcode
-* 支持所有第三方库的 **CDN**
-* ...
+## 快速开始
 
-所以，如果你更偏好 LoveIt 主题的设计语言和自由度，如果你想便捷地使用扩展的 Font Awesome 图标，如果你想在文章内嵌数学公式、流程图、音乐或是 Bilibili 视频，
-那么，LoveIt 主题可能是更适合你。
-希望你会 LoveIt ❤️!
+安装 [Hugo](https://gohugo.io/installation/) 0.146.0 或更新版本，然后创建网站，并以 [Hugo 模块](https://gohugo.io/hugo-modules/)方式安装 LoveIt：
+
+```bash
+hugo new site my_website
+cd my_website
+hugo mod init github.com/username/my_website
+hugo mod get github.com/dillonzq/LoveIt
+```
+
+在 `hugo.toml` 顶层设置 `theme = "github.com/dillonzq/LoveIt"` 和 `defaultContentLanguage = "zh-cn"`，并将 `locale`（Hugo 0.158.0 之前为 `languageCode`）改为 `"zh-CN"`。然后创建第一篇文章并预览：
+
+```bash
+hugo new posts/hello.md
+hugo server -D
+```
+
+打开 [http://localhost:1313/](http://localhost:1313/)，编辑 `content/posts/hello.md`，保存后即可看到更新。
+
+Hugo 模块会用到 Go 和 Git。不需要它们的 `.zip` 安装方式、其他安装方式和配置方法，请参阅[安装指南](https://hugoloveit.com/zh-cn/theme-documentation-basics/#2-安装)。
 
 ## 特性
 
-### 性能和 SEO
+### 外观与布局
 
-* **性能**优化：在 [Google PageSpeed Insights](https://developers.google.com/speed/pagespeed/insights) 中， 99/100 的移动设备得分和 100/100 的桌面设备得分
-* 使用基于 JSON-LD 格式 的 **SEO SCHEMA** 文件进行 SEO 优化
+* 适配桌面端和移动端的**响应式布局**
+* **浅色与深色模式**
+* 全站统一的**设计语言**
+* 文章列表**分页**
+* 支持**多语言**与国际化
+* 支持**从右到左**书写的语言
+* **CSS 动画**
+
+### 写作与阅读
+
+* 支持**代码高亮**
+* 一键**复制代码**到剪贴板
+* 使用 [KaTeX](https://katex.org/) 排版**数学公式**
+* 使用 [Pele](https://github.com/obsidianmd/pele) 或 [Mermaid](https://github.com/mermaid-js/mermaid) 绘制**流程图和时序图**
+* 使用 [ECharts](https://echarts.apache.org/) 创建**交互式图表**
+* 使用 [lightGallery](https://github.com/sachinchoolur/lightgallery) 展示**图片画廊**
+* 随阅读进度自动展开的**目录**
+* **站内搜索**支持 [Fuse.js](https://fusejs.io/)、[Algolia](https://www.algolia.com/) 或 [Pagefind](https://pagefind.app/)
+
+### 性能与规范
+
+* 针对移动端和桌面端进行了**性能优化**。以下是示例站的 [Lighthouse 性能评分](https://metrics.hugoloveit.com/zh-cn/)。
+  * 首页 [![首页移动端性能评分][score-home-mobile]](https://metrics.hugoloveit.com/zh-cn/lighthouse/home-mobile.html) · [![首页桌面端性能评分][score-home-desktop]](https://metrics.hugoloveit.com/zh-cn/lighthouse/home-desktop.html)
+  * 文章页 [![文章页移动端性能评分][score-post-mobile]](https://metrics.hugoloveit.com/zh-cn/lighthouse/post-mobile.html) · [![文章页桌面端性能评分][score-post-desktop]](https://metrics.hugoloveit.com/zh-cn/lighthouse/post-desktop.html)
+* 支持**响应式图片**、WebP 和浏览器原生懒加载，预留图片空间以减少布局偏移。
+* 第三方库默认从**本站**加载，也内置支持切换 **CDN**。
+* **无障碍浏览**。可用键盘跳到正文、搜索内容和复制代码，也可跟随系统设置减少动画。
+* 支持配置[内容安全策略（CSP）](https://hugoloveit.com/zh-cn/theme-documentation-basics/#csp)和子资源完整性校验（SRI）。
+* [完整报告](https://metrics.hugoloveit.com/zh-cn/)还展示无障碍、最佳做法和 SEO 评分，以及智能体浏览通过了多少项检查。
+
+[score-home-mobile]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmetrics.hugoloveit.com%2Flighthouse%2Fsummary.json&query=%24.lighthouse%5B0%5D.scores.performance&suffix=%2F100&style=flat&labelColor=334155&label=%E7%A7%BB%E5%8A%A8%E7%AB%AF&color=16a34a
+[score-home-desktop]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmetrics.hugoloveit.com%2Flighthouse%2Fsummary.json&query=%24.lighthouseDesktop%5B0%5D.scores.performance&suffix=%2F100&style=flat&labelColor=334155&label=%E6%A1%8C%E9%9D%A2%E7%AB%AF&color=16a34a
+[score-post-mobile]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmetrics.hugoloveit.com%2Flighthouse%2Fsummary.json&query=%24.lighthouse%5B1%5D.scores.performance&suffix=%2F100&style=flat&labelColor=334155&label=%E7%A7%BB%E5%8A%A8%E7%AB%AF&color=16a34a
+[score-post-desktop]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmetrics.hugoloveit.com%2Flighthouse%2Fsummary.json&query=%24.lighthouseDesktop%5B1%5D.scores.performance&suffix=%2F100&style=flat&labelColor=334155&label=%E6%A1%8C%E9%9D%A2%E7%AB%AF&color=16a34a
+
+### AI 与 SEO
+
+* 支持为每种语言生成 [`llms.txt`](https://hugoloveit.com/zh-cn/llms.txt)，按栏目列出页面，方便 AI 智能体查找内容。
+* 启用 [Markdown 输出](https://hugoloveit.com/zh-cn/theme-documentation-basics/#llms-txt) 后，AI 智能体可读取[每个页面的 Markdown 版本](https://hugoloveit.com/zh-cn/theme-documentation-basics/index.md)（shortcode 已渲染）。还可选生成一个包含所有页面的 `llms-full.txt`。
+* 通过 **JSON-LD 结构化数据**、规范链接和 `hreflang` 帮助搜索引擎识别页面及其不同语言版本。
+* 支持 **Open Graph** 和 **Twitter Cards**，分享链接时可预览标题、摘要和封面。
+* 支持 Google、Bing、Yandex 和百度的**网站验证**。
+
+### 社交与评论
+
+* 支持 **[Gravatar](https://gravatar.com)** 和**本地头像**
+* 支持多达 **84** 种社交链接
+* 支持多达 **30** 种网站分享
+* 支持 **[Disqus](https://disqus.com)** 评论系统
+* 支持 **[Gitalk](https://github.com/gitalk/gitalk)** 评论系统
+* 支持 **[Telegram](https://comments.app/)** 评论系统
+* 支持 **[utterances](https://utteranc.es/)** 评论系统
+* 支持 **[giscus](https://giscus.app/)** 评论系统
+* 支持 **[Waline](https://waline.js.org/)** 评论系统
+* 支持 **[Twikoo](https://twikoo.js.org/)** 评论系统
+* 支持 **[Mastodon](https://joinmastodon.org/)** 评论系统
+* 支持 **[Comentario](https://comentario.app/)** 评论系统
+* 支持 **[Remark42](https://remark42.com/)** 评论系统
+
+### 网站统计
+
 * 支持 **[Google Analytics](https://analytics.google.com/analytics)**
 * 支持 **[Fathom Analytics](https://usefathom.com/)**
 * 支持 **[Plausible Analytics](https://plausible.io/)**
 * 支持 **[Yandex Metrica](https://metrica.yandex.com/)**
-* 支持搜索引擎的**网站验证** (Google, Bind, Yandex 和 Baidu)
-* 支持所有第三方库的 **CDN**
-* 基于 [lazysizes](https://github.com/aFarkas/lazysizes) 自动转换图片为**懒加载**
-
-### 外观和布局
-
-* **桌面端/移动端 响应式**布局
-* **浅色/深色** 主题模式
-* 全局一致的**设计语言**
-* 支持**分页**
-* 易用和自动展开的**文章目录**
-* 支持**多语言**和国际化
-* 美观的 **CSS 动画**
-
-### 社交和评论系统
-
-* 支持 **[Gravatar](https://gravatar.com)** 头像
-* 支持本地**头像**
-* 支持多达 **84** 种社交链接
-* 支持多达 **27** 种网站分享
-* 支持 **[Disqus](https://disqus.com)** 评论系统
-* 支持 **[Gitalk](https://github.com/gitalk/gitalk)** 评论系统
-* 支持 **[Valine](https://valine.js.org/)** 评论系统
-* 支持 **[Facebook comments](https://developers.facebook.com/docs/plugins/comments/)** 评论系统
-* 支持 **[Telegram comments](https://comments.app/)** 评论系统
-* 支持 **[Commento](https://commento.io/)** 评论系统
-* 支持 **[utterances](https://utteranc.es/)** 评论系统
-* 支持 **[giscus](https://giscus.app/)** 评论系统
 
 ### 扩展功能
 
-* 支持基于 [Lunr.js](https://lunrjs.com/) 或 [algolia](https://www.algolia.com/) 的**搜索**
-* 支持 **Twemoji**
-* 支持**代码高亮**
-* 一键**复制代码**到剪贴板
-* 支持基于 [lightGallery](https://github.com/sachinchoolur/lightgallery) 的**图片画廊**
 * 支持 **[Font Awesome](https://fontawesome.com/) 图标**的扩展 Markdown 语法
 * 支持**上标注释**的扩展 Markdown 语法
 * 支持**分数**的扩展 Markdown 语法
-* 支持基于 [KaTeX](https://katex.org/) 的**数学公式**
-* 支持基于 [mermaid](https://github.com/mermaid-js/mermaid) 的**图表** shortcode
-* 支持基于 [ECharts](https://echarts.apache.org/) 的**交互式数据可视化** shortcode
 * 支持基于 [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js) 的 **Mapbox** shortcode
 * 支持基于 [APlayer](https://github.com/MoePlayer/APlayer) 和 [MetingJS](https://github.com/metowolf/MetingJS) 的**音乐播放器** shortcode
 * 支持 **Bilibili 视频** shortcode
 * 支持多种**注释**的 shortcode
 * 支持**自定义样式**的 shortcode
 * 支持**自定义脚本**的 shortcode
-* 支持基于 [TypeIt](https://typeitjs.com/) 的**打字动画** shortcode
+* 支持**打字动画** shortcode
 * 支持基于 [cookieconsent](https://github.com/osano/cookieconsent) 的 **Cookie 许可横幅**
 * 支持**人物标签**的 shortcode
 * ...
 
 ## [文档](https://hugoloveit.com/zh-cn/categories/documentation/)
 
-在本地构建文档:
+[基础配置](https://hugoloveit.com/zh-cn/theme-documentation-basics/#basic-configuration) · [常见问题排查](https://hugoloveit.com/zh-cn/theme-documentation-basics/#troubleshooting) · [升级主题](https://hugoloveit.com/zh-cn/theme-documentation-basics/#upgrade-the-theme)
+
+如需在本地预览文档，请在 LoveIt 仓库根目录使用 `.nvmrc` 指定的 Node.js 版本运行以下命令。
 
 ```bash
-hugo server --source=exampleSite
+npm ci --ignore-scripts
+npm run dev
 ```
+
+开发环境使用 `.hvm` 锁定 Hugo，并通过 npm 提供 Dart Sass。运行 `npm run build` 生成生产站点；多版本、搜索和测试说明见[开发指南](docs/development.md)。
 
 ## 兼容性
 
 | LoveIt 分支或版本 | 支持的 Hugo 版本  |
 |:------------------|:-----------------:|
 | master(不稳定)    |    >= 0.146.0     |
-| **0.3.X(推荐)**   | 0.128.0 - 0.145.0 |
+| **0.4.X(推荐)**   |    >= 0.146.0     |
+| 0.3.X(过时)       | 0.128.0 - 0.145.0 |
 | 0.2.X(过时)       | 0.68.0 - 0.127.0  |
 
 ## 多语言和国际化
@@ -160,63 +194,63 @@ LoveIt 支持下列语言:
 * 荷兰语
 * 孟加拉语
 * 日语
+* 瑞典语
+* 乌克兰语
 * [贡献一种新的语言](https://github.com/dillonzq/LoveIt/pulls)
 
 [语言兼容性](https://hugoloveit.com/zh-cn/theme-documentation-basics/#language-compatibility)
 
-## [路线图](https://github.com/dillonzq/LoveIt/projects/1)
+## 提问、建议、错误报告和拉取请求
 
-## 问题、想法、 bugs 和 PRs
+使用问题和想法请发到[讨论区](https://github.com/dillonzq/LoveIt/discussions)。报告错误前请先搜索[已有议题](https://github.com/dillonzq/LoveIt/issues)。
 
-所有的反馈都是欢迎的！详见 [issue tracker](https://github.com/dillonzq/LoveIt/issues)。
+提交 PR 之前请先阅读[贡献指南](CONTRIBUTING.md)。安全漏洞请按照[安全策略](SECURITY.md)私下报告。各版本的变更记录见[更新日志](CHANGELOG.md)。
 
 ## 许可协议
 
 LoveIt 根据 **MIT** 许可协议授权。 更多信息请查看 [LICENSE 文件](https://github.com/dillonzq/LoveIt/blob/master/LICENSE)。
 
+MIT 许可协议只适用于主题自身的代码。主题打包的第三方库各自保留原有的许可证，详见 [`assets/lib/VERSION.md`](https://github.com/dillonzq/LoveIt/blob/master/assets/lib/VERSION.md)。其中部分库不是宽松许可证：
+
+* [lightGallery](https://github.com/sachinchoolur/lightgallery) 采用 GPL-3.0 与付费商业许可证的双许可，默认关闭。无法满足 GPL-3.0 要求的商业站点，应购买商业许可证或保持关闭。关闭该功能只会让生成的站点不包含该库，主题源码中仍然有它，再分发主题源码时仍须遵守该库的许可证。
+* [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js) 不是开源软件，使用时须遵守 Mapbox 服务条款。
+
+## 星标趋势
+
+<p align="center">
+  <a href="https://www.star-history.com/?repos=dillonzq%2FLoveIt&amp;type=date&amp;legend=top-left">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=dillonzq/LoveIt&amp;type=date&amp;theme=dark&amp;legend=top-left">
+      <img src="https://api.star-history.com/chart?repos=dillonzq/LoveIt&amp;type=date&amp;legend=top-left" alt="LoveIt 在 GitHub 上的星标增长趋势" width="640">
+    </picture>
+  </a>
+</p>
+
 ## 特别感谢
+
+LoveIt 基于 [LeaveIt](https://github.com/liuzc/LeaveIt) 和 [KeepIt](https://github.com/Fastbyte01/KeepIt) 开发。感谢两款主题的作者分享设计与代码，为 LoveIt 奠定了基础。
 
 LoveIt 主题中用到了以下项目，感谢它们的作者：
 
-* [modern-normalize](https://github.com/sindresorhus/modern-normalize)
 * [Font Awesome](https://fontawesome.com/)
 * [Simple Icons](https://github.com/simple-icons/simple-icons)
-* [Animate.css](https://daneden.github.io/animate.css/)
-* [autocomplete](https://github.com/algolia/autocomplete)
-* [Lunr.js](https://lunrjs.com/)
 * [algoliasearch](https://github.com/algolia/algoliasearch-client-javascript)
-* [lazysizes](https://github.com/aFarkas/lazysizes)
-* [object-fit-images](https://github.com/fregante/object-fit-images)
-* [Twemoji](https://github.com/twitter/twemoji)
-* [emoji-data](https://github.com/iamcal/emoji-data)
+* [Fuse.js](https://fusejs.io/)
+* [Pagefind](https://pagefind.app/)
 * [lightGallery](https://github.com/sachinchoolur/lightgallery)
-* [clipboard.js](https://github.com/zenorocha/clipboard.js)
-* [Sharer.js](https://github.com/ellisonleao/sharer.js)
-* [TypeIt](https://typeitjs.com/)
 * [KaTeX](https://katex.org/)
 * [mermaid](https://github.com/mermaid-js/mermaid)
+* [Pele](https://github.com/obsidianmd/pele)
 * [ECharts](https://echarts.apache.org/)
 * [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js)
 * [APlayer](https://github.com/MoePlayer/APlayer)
 * [MetingJS](https://github.com/metowolf/MetingJS)
 * [Gitalk](https://github.com/gitalk/gitalk)
-* [Valine](https://valine.js.org/)
+* [Waline](https://waline.js.org/)
+* [Twikoo](https://twikoo.js.org/)
+* [DOMPurify](https://github.com/cure53/DOMPurify)
 * [cookieconsent](https://github.com/osano/cookieconsent)
 
 ## 作者
 
 [Dillon](https://dillonzq.com)
-
-## 赞助支持
-
-如果你喜爱这个主题, 请考虑给我买杯咖啡 ☕️.
-
-* [PayPal](https://paypal.me/dillonzq)
-* [支付宝](https://github.com/dillonzq/LoveIt/raw/master/images/Alipay.jpg)
-* [微信支付](https://github.com/dillonzq/LoveIt/raw/master/images/Wechat.jpg)
-
-谢谢! ❤️
-
-## Star 数目趋势
-
-[![Star 数目趋势](https://starchart.cc/dillonzq/LoveIt.svg)](https://starchart.cc/dillonzq/LoveIt)

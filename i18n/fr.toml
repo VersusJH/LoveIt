@@ -3,6 +3,9 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
+[skipToContent]
+other = "Aller au contenu principal"
+
 [backToTop]
 other = "Retour en haut"
 
@@ -43,6 +46,18 @@ other = "Choisir la langue"
 
 [switchTheme]
 other = "Changer de thème"
+
+[themeAuto]
+other = "Automatique"
+
+[themeLight]
+other = "Clair"
+
+[themeDark]
+other = "Sombre"
+
+[menu]
+other = "Menu"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -51,20 +66,53 @@ other = "Propulsé par {{ .Hugo }} | Thème - {{ .Theme }}"
 # === partials/footer.html ===
 
 # === partials/comment.html ===
-[valineLang]
-other = "en"
-
-[valinePlaceholder]
-other = "Votre commentaire ..."
-
-[facebookLanguageCode]
-other = "fr"
-
 [giscusLang]
 other = "fr"
 
 [walineLang]
+other = "fr"
+
+[twikooLang]
 other = "en"
+
+[twikooComment]
+other = "Votre commentaire"
+
+[twikooLike]
+other = "J’aime"
+
+[twikooDislike]
+other = "Je n’aime pas"
+
+[twikooReply]
+other = "Répondre"
+
+[twikooDelete]
+other = "Supprimer"
+
+[twikooMarkdown]
+other = "Markdown est pris en charge"
+
+[mastodonPrompt]
+other = "Répondez à {{ .Post }} depuis un compte Mastodon ou d’un autre serveur du Fédivers pour commenter."
+
+[mastodonPost]
+other = "cette publication"
+
+[mastodonLoading]
+other = "Chargement des commentaires…"
+
+[mastodonEmpty]
+other = "Aucun commentaire pour le moment."
+
+[mastodonError]
+other = "Les commentaires n’ont pas pu être chargés."
+
+[mastodonSensitive]
+other = "Contenu sensible"
+
+[mastodonAttachment]
+other = "Pièce jointe"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -83,14 +131,20 @@ other = "Annuler"
 [noResultsFound]
 other = "Aucun résultat trouvé"
 
-[lunrLanguageCode]
-other = "fr"
+[searchResults]
+other = "Résultats de recherche"
 
-[lunrLanguageLib]
-other = "lib/lunr/lunr.fr.js"
+[searchSlashShortcut]
+other = "Appuyer sur / pour ouvrir la recherche"
 
 [copyToClipboard]
 other = "Copier dans le presse-papiers"
+
+[codeLineNumbers]
+other = "Numéros de ligne"
+
+[codeWrap]
+other = "Retour à la ligne"
 
 [cookieconsentMessage]
 other = "Ce site Web utilise des Cookies pour améliorer votre expérience."
@@ -100,6 +154,21 @@ other = "J'accepte"
 
 [cookieconsentLink]
 other = "En savoir plus"
+
+[zoomIn]
+other = "Zoom avant"
+
+[zoomOut]
+other = "Zoom arrière"
+
+[resetZoom]
+other = "Réinitialiser le zoom"
+
+[mapZoomHint]
+other = "Utilisez {{ .Key }} + défilement pour zoomer sur la carte"
+
+[mapMoveHint]
+other = "Utilisez deux doigts pour déplacer la carte"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -137,14 +206,23 @@ other = "Mis à jour le {{ .Date }}"
 [readMarkdown]
 other = "Lire en Markdown"
 
+[originallyPublishedAt]
+other = "Publié initialement sur {{ .Link }}"
+
 [back]
 other = "Retour"
 
 [home]
 other = "Accueil"
 
+[pages]
+other = "Pages"
+
 [readMore]
 other = "En savoir plus"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}\u00A0: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -205,4 +283,14 @@ other = "CHANGÉ"
 
 [deleted]
 other = "EFFACÉ"
+
+[deprecated]
+other = "OBSOLÈTE"
 # === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Coché"
+
+[taskUnchecked]
+other = "Non coché"

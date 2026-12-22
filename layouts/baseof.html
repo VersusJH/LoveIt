@@ -1,39 +1,91 @@
 {{- partial "init.html" . -}}
+{{- /* A failed render in hugo server may have skipped the cleanup at the end. */ -}}
+{{- .Scratch.Delete "loveit.pager" -}}
+{{- .Scratch.Delete "loveit.pagerURL" -}}
+{{- /* Hugo caches the first pagination call. Let the list layout choose the pages before rendering the head. */ -}}
+{{- block "paginate" . }}{{ end -}}
+{{- with .Scratch.Get "loveit.pager" -}}
+    {{- if gt .PageNumber 1 -}}
+        {{- /* The pager URL and relURL both omit the base path with canonifyURLs. */ -}}
+        {{- $.Scratch.Set "loveit.pagerURL" (strings.TrimPrefix (relURL "") .URL | absURL) -}}
+    {{- end -}}
+{{- end -}}
+{{- $theme := .Site.Params.defaulttheme -}}
+{{- if not (in (slice "light" "dark") $theme) -}}
+    {{- $theme = "auto" -}}
+{{- end -}}
+{{- $language := partialCached "function/language.html" .Site .Site.Language.Lang -}}
 
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
+<html lang="{{ $language.locale }}" dir="{{ $language.direction }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noodp" />
+        {{- with partial "function/robots.html" . }}
+        <meta name="robots" content="{{ . }}">
+        {{- end }}
         <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
 
         {{- partial "head/meta.html" . -}}
         {{- partial "head/link.html" . -}}
         {{- partial "head/seo.html" . -}}
     </head>
-    <body data-header-desktop="{{ .Site.Params.header.desktopMode }}" data-header-mobile="{{ .Site.Params.header.mobileMode }}">
-        {{- /* Check theme isDark before body rendering */ -}}
-        {{- $theme := .Site.Params.defaulttheme -}}
+    {{- /* Without scripts, the page has the default theme of the site, or that of the system for "auto" (_core/_variables.scss). */}}
+    <body{{ if ne $theme "auto" }} theme="{{ $theme }}"{{ end }} cfg-theme="{{ $theme }}" data-default-theme="{{ $theme }}" data-header-desktop="{{ .Site.Params.header.desktopMode }}" data-header-mobile="{{ .Site.Params.header.mobileMode }}"{{ if not (partial "function/searchable.html" .) }} data-pagefind-ignore="all"{{ end }}>
+        {{- /* Set the theme before the body renders; core.js calls applyTheme when the reader switches it */ -}}
         <script>
-          const query = window.matchMedia('(prefers-color-scheme: dark)');
-          function applyTheme() {
-            let theme = window.localStorage?.getItem('theme') || '{{ $theme }}';
-            let isDark = theme === 'dark' || (theme === 'auto' && query.matches);
-            document.body.setAttribute('theme', isDark? 'dark' : 'light');
-            document.body.setAttribute('cfg-theme', theme);
-          }
+          (() => {
+            const query = window.matchMedia('(prefers-color-scheme: dark)');
+            const paint = isDark => {
+              const theme = isDark ? 'dark' : 'light';
+              if (document.body.getAttribute('theme') !== theme) {
+                /* All colors change at once, also those with a transition for hovering (_motion.scss). */
+                document.body.setAttribute('data-switching-theme', '');
+                document.body.setAttribute('theme', theme);
+                void document.body.offsetHeight;
+                document.body.removeAttribute('data-switching-theme');
+              }
+              const meta = document.querySelector('meta[name="theme-color"][data-dark]');
+              if (meta) meta.content = isDark ? meta.dataset.dark : meta.dataset.light;
+            };
+            /* Reading localStorage throws when the browser blocks site data. */
+            const stored = () => {
+              try { return window.localStorage.getItem('theme'); } catch { return null; }
+            };
+            /* The mode given, or the one chosen before, or the current one, which is the site default at first. */
+            window.applyTheme = mode => {
+              const theme = [mode, stored(), document.body.getAttribute('cfg-theme')].find(value => ['auto', 'light', 'dark'].includes(value)) || 'auto';
+              document.body.setAttribute('cfg-theme', theme);
+              paint(theme === 'dark' || (theme === 'auto' && query.matches));
+            };
 
-          applyTheme();
-          query.addEventListener('change', applyTheme);
+            applyTheme();
+            /* Not the stored mode: the reader's choice may have failed to be stored. */
+            const repaint = () => applyTheme(document.body.getAttribute('cfg-theme'));
+            query.addEventListener('change', repaint);
+            /* The theme may change in another tab, also while the page waits in the back/forward cache. */
+            window.addEventListener('storage', event => { if (event.key === 'theme' || event.key === null) applyTheme(); });
+            window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(); });
+            /* Paper is white, and browsers leave out backgrounds by default. */
+            window.addEventListener('beforeprint', () => {
+              document.body.setAttribute('data-printing', '');
+              paint(false);
+            });
+            window.addEventListener('afterprint', () => {
+              document.body.removeAttribute('data-printing');
+              repaint();
+            });
+          })();
         </script>
+
+        <a href="#main-content" class="skip-link">{{ T "skipToContent" }}</a>
 
         <div id="mask"></div>
 
         {{- /* Body wrapper */ -}}
         <div class="wrapper">
             {{- partial "header.html" . -}}
-            <main class="main">
+            <main class="main" id="main-content" tabindex="-1">
                 <div class="container">
                     {{- block "content" . }}{{ end -}}
                 </div>
@@ -44,14 +96,14 @@
         <div id="fixed-buttons">
             {{- /* top button */ -}}
             <a href="#" id="back-to-top" class="fixed-button" title="{{ T `backToTop` }}">
-                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                {{ dict "Class" "fas fa-arrow-up" | partial "plugin/icon.html" }}
             </a>
         </div>
 
         <div id="fixed-buttons-hidden">
             {{- /* comment button */ -}}
             <a href="#" id="view-comments" class="fixed-button" title="{{ T `viewComments` }}">
-                <i class="fas fa-comment" aria-hidden="true"></i>
+                {{ dict "Class" "fas fa-comment" | partial "plugin/icon.html" }}
             </a>
         </div>
 
@@ -59,3 +111,6 @@
         {{- partial "assets.html" . -}}
     </body>
 </html>
+{{- /* Scratch is shared with other output formats, which may use a different base template. */ -}}
+{{- .Scratch.Delete "loveit.pager" -}}
+{{- .Scratch.Delete "loveit.pagerURL" }}

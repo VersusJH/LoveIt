@@ -5,7 +5,6 @@ date: 2020-03-05T16:30:05+08:00
 lastmod: 2020-03-05T16:30:05+08:00
 draft: false
 author: "Dillon"
-authorLink: "https://dillonzq.com"
 description: "了解如何在 LoveIt 主题中快速, 直观地创建和组织内容."
 images: []
 resources:
@@ -29,10 +28,10 @@ math:
 
 ## 1 内容组织 {#contents-organization}
 
-以下是一些方便你清晰管理和生成文章的目录结构建议:
+以下是一些方便你清晰管理和生成内容的目录结构建议:
 
-* 保持博客文章存放在 `content/posts` 目录, 例如: `content/posts/我的第一篇文章.md`
-* 保持简单的静态页面存放在 `content` 目录, 例如: `content/about.md`
+* 保持文章存放在 `content/posts` 目录, 例如: `content/posts/我的第一篇文章.md`
+* 保持其他页面存放在 `content` 目录, 例如: `content/about.md`
 * 本地资源组织
 
 {{< admonition note "本地资源引用" >}}
@@ -52,17 +51,44 @@ math:
 在这个主题中的很多地方可以使用上面的本地资源引用,
 例如 **链接**, **图片**, `image` shortcode, `music` shortcode 和**前置参数**中的部分参数.
 
-页面资源或者 **assets** 目录中的[图片处理](https://gohugo.io/content-management/image-processing/)会在未来的版本中得到支持.
-非常酷的功能! :(far fa-grin-squint):
+{{< version 0.4.2 >}} 页面资源或者 **assets** 目录中的图片会经过 Hugo 的[图片处理](https://gohugo.io/content-management/image-processing/).
+Markdown 图片, `image` shortcode, 文章特色图片和首页头像都会这样处理
+(网站 logo 只会带上 `width` 和 `height`):
+
+* JPEG, PNG 和 WebP 图片会带上 `width` 和 `height`, 避免图片加载时页面发生偏移,
+  并带上包含 WebP 副本的 `srcset`, 浏览器会下载适合屏幕的尺寸.
+  {{< version 0.4.3 changed >}} Markdown 图片, `image` shortcode 和特色图片的副本宽度为 480, 768, 1024, 1440 和 1920 像素 (之前为 800),
+  只生成比图片窄的副本, 再加上一个原始宽度的副本, 最宽不超过 1920 像素.
+  它们的 `src` 是不超过 1024 像素的最宽副本, 所有副本都更宽时使用最窄的副本; lightGallery 打开原图.
+  {{< version 0.4.3 >}} [网站配置](../theme-documentation-basics#site-configuration)中 `params.image` 下的
+  `widths` 和 `sizes` 用来设置这些副本的宽度和 `sizes` 属性,
+  例如 `widths = [800]` 会像之前版本一样只生成一个副本.
+  但与之前版本不同, 原图不再加入 `srcset`, 因此比 800 像素宽的图片只会加载 800 像素宽的副本;
+  如果要在宽屏或高分辨率屏幕上保持清晰, 需要加上更大的宽度.
+  每张图片最多生成五个副本, 没有 Hugo 资源缓存 (默认为 `resources/_gen`) 时构建会明显变慢, 之后的构建会复用缓存的副本.
+  `widths = [480, 768, 1024]` 构建更快, 但图片在高分辨率屏幕上不够清晰.
+  首页头像保留自己的宽度 (显示文章列表时为 96, 192 和 288 像素, 否则为 128, 256 和 384 像素), 不受这些设置影响,
+  但同样适用上面的规则: 它的副本不会超过其中最大的宽度, `src` 是最宽的副本.
+  图片会按照 Exif 方向信息旋转. Hugo 0.155.0 之前的版本会保留 PNG 和 WebP 原图,
+  由浏览器按方向信息显示.
+* GIF, BMP, TIFF 图片和 PNG, WebP 动图只会带上 `width` 和 `height`, 因此动图仍然会动.
+  Hugo 无法解码的图片也是如此.
+* SVG 等其他格式, **static** 目录中的文件和远程 URL 会原样使用.
+  需要处理的图片请放在页面包或者 **assets** 目录中.
+
+Hugo 0.153.0 之前的版本需要 extended 版本才能生成 WebP 副本; 这些版本的标准版只会为图片带上尺寸.
+
+文章的特色图片和首页头像通常是首屏中最大的元素, 因此会立即以 `fetchpriority="high"` 加载.
+其他图片使用浏览器原生的懒加载 (`loading="lazy"`).
 {{< /admonition >}}
 
 ## 2 前置参数 {#front-matter}
 
-**Hugo** 允许你在文章内容前面添加 `yaml`, `toml` 或者 `json` 格式的前置参数.
+**Hugo** 允许你在内容文件开头添加 `yaml`, `toml` 或者 `json` 格式的前置参数.
 
 {{< admonition >}}
-**不是所有**的以下前置参数都必须在你的每篇文章中设置.
-只有在文章的参数和你的 [网站设置](../theme-documentation-basics#site-configuration) 中的 `page` 部分不一致时才有必要这么做.
+**不是所有**的以下前置参数都必须在你的每个页面中设置.
+只有在页面的参数和你的 [网站设置](../theme-documentation-basics#site-configuration) 中的 `page` 部分不一致时才有必要这么做.
 {{< /admonition >}}
 
 这是一个前置参数例子:
@@ -75,41 +101,50 @@ date: 2020-03-04T15:58:26+08:00
 lastmod: 2020-03-04T15:58:26+08:00
 draft: true
 author: ""
-authorLink: ""
+authors: []
 description: ""
 license: ""
 images: []
+canonicalURL: ""
 
 tags: []
 categories: []
 
 featuredImage: ""
+featuredImageCaption: ""
 featuredImagePreview: ""
 
 hiddenFromHomePage: false
 hiddenFromSearch: false
-twemoji: false
+hiddenFromSearchEngines: false
 lightgallery: true
 ruby: true
 fraction: true
 fontawesome: true
 linkToMarkdown: true
+linkToCanonical: true
 rssFullText: false
 
 toc:
   enable: true
+  keepStatic: false
   auto: true
 code:
   copy: true
   maxShownLines: 50
+  lineNos: false
+  wrap: false
+  render:
+    goat: true
+    mermaid: true
+mermaid:
+  renderer: pele
 math:
   enable: false
   # ...
 mapbox:
   # ...
-share:
-  enable: true
-  # ...
+share: true
 comment:
   enable: true
   # ...
@@ -130,41 +165,81 @@ seo:
 ---
 ```
 
-* **title**: 文章标题.
-* **subtitle**: {{< version 0.2.0 >}} 文章副标题.
-* **date**: 这篇文章创建的日期时间. 它通常是从文章的前置参数中的 `date` 字段获取的, 但是也可以在 [网站配置](../theme-documentation-basics#site-configuration) 中设置.
+* **title**: 页面标题.
+* **subtitle**: {{< version 0.2.0 >}} 页面副标题.
+* **date**: 这个页面创建的日期时间. 它通常是从前置参数中的 `date` 字段获取的, 但是也可以在 [网站配置](../theme-documentation-basics#site-configuration) 中设置.
 * **lastmod**: 上次修改内容的日期时间.
-* **draft**: 如果设为 `true`, 除非 `hugo` 命令使用了 `--buildDrafts`/`-D` 参数, 这篇文章不会被渲染.
-* **author**: 文章作者.
-* **authorLink**: 文章作者的链接.
-* **description**: 文章内容的描述.
+* **draft**: 如果设为 `true`, 除非 `hugo` 命令使用了 `--buildDrafts`/`-D` 参数, 这个页面不会被渲染.
+* **author**: 页面内容的作者: `params.authors` 中某位作者的键名 (不区分大小写), 或者作者名. 如果没有设置, 作者是网站作者 `params.author`.
+* **authors**: {{< version 0.4.3 >}} 页面内容的多位作者, 例如 `[alice, bob]`, 每一项的写法与 `author` 相同. 它会代替 `author`. 文章元信息中的作者像标签一样用逗号分隔.
+  每一项依次按 `params.authors` 中作者的键名, 网站作者的名字 `params.author.name`, `params.authors` 中作者的名字查找.
+  在 [网站配置](../theme-documentation-basics#site-configuration) 中找到的作者会显示其链接和头像, 并在结构化数据中包含其 `jobTitle`, `sameAs` 和 `alternateName`.
+  其他作者只显示名字和用户图标, 没有链接; 如果网站有 `authors` [分类](https://gohugo.io/content-management/taxonomies/), 没有链接的作者会链接到其分类页面.
+* **authorLink**: {{< version 0.4.3 deprecated >}} 作者的链接. 该配置已[弃用](../theme-documentation-basics#deprecated-options): 请在 `params.authors` 中添加该作者及其 `link`, 并将 `author` 设为其键名. 在 0.5.0 之前, 它仍是页面内容唯一作者的链接, 相对于页面解析.
+* **authorAvatar**: {{< version 0.4.2 >}} {{< version 0.4.3 deprecated >}} 作者的头像, 在文章元信息中代替用户图标显示: 页面资源的名称, 位于 `static/` 或 `assets/` 下的路径, 或者 URL. 该配置已[弃用](../theme-documentation-basics#deprecated-options): 请在 `params.authors` 中添加该作者及其 `avatar`, 并将 `author` 设为其键名. 在 0.5.0 之前, 它仍是文章唯一作者的头像.
+* **description**: 页面内容的描述.
 * **license**: 这篇文章特殊的许可.
 * **images**: 页面图片, 用于 Open Graph 和 Twitter Cards.
+* **canonicalURL**: {{< version 0.4.3 >}} 普通页面所转载的原文的链接, 例如首发在 Medium 或 dev.to 的文章.
+  它会代替页面的永久链接用在 `<link rel="canonical">`, `og:url` 和结构化数据中, 告诉搜索引擎你希望展示哪个链接;
+  搜索引擎仍可能选择其他链接. 与永久链接不同的规范链接还会让这个页面不出现在网站地图中,
+  并在文章标题下方显示 "原文发布于" 及指向它的链接 (见 `linkToCanonical`).
+  它必须是使用域名 (而不是 IP 地址), 且不含用户名和片段 (`#`) 的 http(s) 链接: 国际化域名需写成 Punycode,
+  路径和查询中的其他非 ASCII 字符和空格需经过百分号编码, 就像从浏览器地址栏复制链接时那样.
+  如果网站使用国际化域名, `baseURL` 也需写成 Punycode, 这样指向页面自身的 `canonicalURL` 才能被识别.
+  空值 (例如 `canonicalURL: ""`) 使用永久链接; 无效的值, 或者在首页, 栏目和分类页面中设置的任何非空值, 会输出构建警告并且不会被使用.
 
-* **tags**: 文章的标签.
-* **categories**: 文章所属的类别.
+* **tags**: 页面的标签.
+* **categories**: 页面所属的类别.
 
 * **featuredImage**: 文章的特色图片.
-* **featuredImagePreview**: 用在主页预览的文章特色图片.
+* **featuredImageCaption**: {{< version 0.4.3 >}} 显示在文章特色图片下方的说明, 支持行内 Markdown, 例如图片的署名: `Photo by [Jane Doe](https://example.com/jane) on [Pexels](https://www.pexels.com/)`. 只能在文章的前置参数中设置.
+* **featuredImagePreview**: 用在首页预览的文章特色图片.
 
-* **hiddenFromHomePage**: 如果设为 `true`, 这篇文章将不会显示在主页上.
-* **hiddenFromSearch**: {{< version 0.2.0 >}} 如果设为 `true`, 这篇文章将不会显示在搜索结果中.
-* **twemoji**: {{< version 0.2.0 >}} 如果设为 `true`, 这篇文章会使用 twemoji.
-* **lightgallery**: 如果设为 `true`, 文章中的图片将可以按照画廊形式呈现.
-* **ruby**: {{< version 0.2.0 >}} 如果设为 `true`, 这篇文章会使用 [上标注释扩展语法](#ruby).
-* **fraction**: {{< version 0.2.0 >}} 如果设为 `true`, 这篇文章会使用 [分数扩展语法](#fraction).
-* **fontawesome**: {{< version 0.2.0 >}} 如果设为 `true`, 这篇文章会使用 [Font Awesome 扩展语法](#fontawesome).
+* **hiddenFromHomePage**: 如果设为 `true`, 这篇文章将不会显示在首页上.
+* **hiddenFromSearch**: {{< version 0.2.0 >}} 如果设为 `true`, 这个页面将不会显示在搜索结果中.
+* **hiddenFromSearchEngines**: {{< version 0.4.3 >}} 如果设为 `true`, 这个页面会要求搜索引擎不要收录它, 并且不会出现在站点地图中 (参考 [搜索引擎和 robots.txt](../theme-documentation-basics#robots)).
+* **lightgallery**: 如果设为 `true`, 页面中的图片将可以按照画廊形式呈现. {{< version 0.4.3 changed >}} 只有内容中有链接到画廊的图片 (带有标题或说明的图片) 的页面才会加载 lightGallery, 因此为整个网站启用它不会增加其他页面的负担.
+* **ruby**: {{< version 0.2.0 >}} 如果设为 `true`, 这个页面会使用 [上标注释扩展语法](#ruby).
+* **fraction**: {{< version 0.2.0 >}} 如果设为 `true`, 这个页面会使用 [分数扩展语法](#fraction).
+* **fontawesome**: {{< version 0.2.0 >}} 如果设为 `true`, 这个页面会使用 [Font Awesome 扩展语法](#fontawesome).
 * **linkToMarkdown**: 如果设为 `true`, 内容的页脚将显示指向原始 Markdown 文件的链接.
+* **linkToCanonical**: {{< version 0.4.3 >}} 如果设为 `true`, 设置了 `canonicalURL` 的文章会在标题下方显示 "原文发布于" 及指向它的链接.
 * **rssFullText**: {{< version 0.2.4 >}} 如果设为 `true`, 在 RSS 中将会显示全文内容.
 
-* **toc**: {{< version 0.2.9 changed >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.toc` 部分相同.
-* **code**: {{< version 0.2.0 >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.code` 部分相同.
+* **toc**: {{< version 0.2.9 changed >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.toc` 部分相同, 包括 `enable`, `keepStatic` (是否保持使用文章前面的静态目录) 和 `auto`.
+* **code**: {{< version 0.2.0 >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.code` 部分相同, 包括 `copy`, `maxShownLines`, `lineNos` / `wrap` (见 [代码块](#code-blocks)) 以及 `render.goat` / `render.mermaid` (见 [图表](#diagrams)).
+* **mermaid**: {{< version 0.4.2 >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.mermaid` 部分相同, 包括 `renderer` (见 [图表](#diagrams)).
 * **math**: {{< version 0.2.0 changed >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.math` 部分相同.
 * **mapbox**: {{< version 0.2.0 >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.mapbox` 部分相同.
-* **share**: 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.share` 部分相同.
-* **comment**: {{< version 0.2.0 changed >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.comment` 部分相同.
+* **share**: 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.share` 部分相同. {{< version 0.4.5 >}} 可以是按钮列表, 例如 `share: [X, Email]`; `share: true` 显示网站配置的按钮, `share: false` 不显示按钮.
+* **comment**: {{< version 0.2.0 changed >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.comment` 部分相同. {{< version 0.4.2 >}} 将 `comment.mastodon.url` 设为一条帖子的链接, 该帖子的回复就是这个页面的评论 (见 [Mastodon 评论](../theme-documentation-basics#site-configuration)). {{< version 0.4.3 >}} `comment.type` 选择这个页面使用的评论系统, `comment: true` 在这个页面显示网站的评论, `comment: false` 隐藏评论.
 * **library**: {{< version 0.2.7 >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.library` 部分相同.
 * **seo**: {{< version 0.2.10 >}} 和 [网站配置](../theme-documentation-basics#site-configuration) 中的 `params.page.seo` 部分相同.
+  以下两个键只能在页面的前置参数中设置, 见 [结构化数据](#structured-data):
+  * **seo.schemaType**: {{< version 0.4.5 >}} 非文章页面的 schema.org 类型, 例如 `AboutPage`, `ContactPage` 或 `ProfilePage`. 默认为 `WebPage`.
+  * **seo.schema**: {{< version 0.4.5 >}} 页面额外添加的 schema.org 节点列表, 例如页面所介绍的软件或活动.
+* **security**: {{< version 0.4.4 >}} `security.contentSecurityPolicy` 为这个页面的 `params.security.contentSecurityPolicy` 指令表添加来源和指令 (见 [Content-Security-Policy](../theme-documentation-basics#csp)).
+
+{{< admonition tip "自动更新 lastmod" >}}
+主题把 `lastmod` 作为 "更新于" 日期显示在文章末尾, 并用于网站地图和结构化数据.
+不需要手动设置它, 在网站配置中设置 `enableGitInfo = true` 即可:
+Hugo 会使用最后一次修改该内容文件的 Git 提交的日期, 优先于前置参数中的 `lastmod`.
+如果要改变这个顺序, 请配置 Hugo 的 [前置参数日期](https://gohugo.io/configuration/front-matter/#dates).
+Hugo 会使用第一个有日期的来源. 下面的顺序让前置参数中的 `lastmod` 优先于 Git 日期,
+对于 Git 没有跟踪的文件则使用文件的修改时间:
+
+```toml
+[frontmatter]
+  lastmod = ["lastmod", ":git", ":fileModTime", ":default"]
+```
+
+如果要始终使用文件的修改时间, 把 `":fileModTime"` 放在第一位.
+
+提交日期依赖 Git 历史: 如果构建服务只克隆了最新的一次提交,
+所有页面都会得到这次提交的日期. 使用 GitHub Actions 时, 为 `actions/checkout` 设置 `fetch-depth: 0`.
+要在日期旁显示[提交链接](../theme-documentation-basics/#language-menu-git)，还需设置 `params.gitRepo`。
+{{< /admonition >}}
 
 {{< admonition tip >}}
 {{< version 0.2.10 >}}
@@ -183,9 +258,59 @@ resources:
 ```
 {{< /admonition >}}
 
+### 结构化数据 {#structured-data}
+
+{{< version 0.4.5 >}}
+
+除 404 页面外, 每个页面都有一个供搜索引擎读取的 [JSON-LD](https://json-ld.org/) `@graph`: 网站作者 (`params.author`) 作为 `Person`, `WebSite`,
+页面本身, 页面的面包屑导航 (首页除外), 以及文章的 `BlogPosting`. 这些节点通过 `@id` 互相引用, 因此搜索引擎会把网站的文章和页面视为同一个人的作品.
+首页, 分区, 分类和分类项页面是 `CollectionPage`; 首页, 分区和分类项页面以 `ItemList` 列出当前页的文章.
+`Person` 的图片是 `params.author.avatar`, 否则在启用首页个人资料时使用其头像.
+当文章有 Markdown [输出格式](https://gohugo.io/configuration/output-formats/)时, 会以 `MediaObject` 链接其 Markdown.
+
+非文章页面是 `WebPage`; 前置参数中的 `seo.schemaType` 可以选择其他类型, 例如 `AboutPage`, `ContactPage` 或 `ProfilePage`. 它对文章和列表页面无效, 并会打印警告.
+`ProfilePage` 的主体是网站作者.
+
+前置参数中的 `seo.schema` 向 graph 添加节点. 对非文章页面, 第一个节点是页面的主体 (`mainEntity`), 除非页面已有主体: `ProfilePage` 的主体是网站作者, 列表页面的主体是其 `ItemList`.
+没有 `@id` 的节点会得到页面 URL 加上 `#schema-1`, `#schema-2` 等. 网站作者的 `@id` 是网站根 URL 加上 `#person`, 可以用它引用作者:
+
+```toml
++++
+title = "My App"
+[[seo.schema]]
+"@type" = "SoftwareApplication"
+name = "My App"
+applicationCategory = "DeveloperApplication"
+operatingSystem = "Web browser"
+sameAs = ["https://github.com/me/my-app"]
+author = { "@id" = "https://example.com/#person" }
++++
+```
+
+{{< admonition warning >}}
+`seo.schema` 必须是列表, 即 TOML 中的 `[[seo.schema]]` 或 YAML 中 `seo:` 下的 `schema: [...]`: Hugo 会将前置参数中映射的键转为小写, 而 `sameAs` 等 schema.org 键区分大小写. 使用映射或单个值会打印警告.
+{{< /admonition >}}
+
+### 分享图片和结构化数据 {#social-images}
+
+{{< version 0.4.1 changed >}}
+
+页面被分享到社交网络时显示的图片, 以及结构化数据中的图片, 来自以下第一个已设置的项:
+
+1. 前置参数中的 `seo.images`
+2. 前置参数中的 `images`
+3. 特色图片: `featured-image` 资源或 `featuredImage`, 否则是 `featured-image-preview` 资源或 `featuredImagePreview`
+4. 页面包中名称包含 `feature`, `cover` 或 `thumbnail` 的图片
+5. 网站配置中的 `params.page.seo.images`, 其次是 `params.images`, 最后是 `params.seo.image`
+
+每张图片可以是页面资源, `assets/` 或 `static/` 下文件的路径, 或者 URL.
+SVG 图片不会用于 Open Graph 和 Twitter Cards, 因为社交网络无法显示它们.
+
+[排查分享图、Bluesky 按钮和 PDF 链接](../theme-documentation-basics/#sharing-and-files)。
+
 ## 3 内容摘要
 
-**LoveIt** 主题使用内容摘要在主页中显示大致文章信息。Hugo 支持生成文章的摘要.
+**LoveIt** 主题使用内容摘要在首页中显示大致文章信息。Hugo 支持生成文章的摘要.
 
 ![文章摘要预览](summary.zh-cn.png "文章摘要预览")
 
@@ -221,10 +346,12 @@ resources:
 
 由于可以通过多种方式指定摘要, 因此了解顺序很有用. 如下:
 
-1. 如果文章中有 `<!--more-->` 摘要分隔符, 但分隔符之前没有内容, 则使用描述作为摘要.
-2. 如果文章中有 `<!--more-->` 摘要分隔符, 则将按照手动摘要拆分的方法获得摘要.
-3. 如果文章前置参数中有摘要变量, 那么将以该值作为摘要.
-4. 按照自动摘要拆分方法.
+1. 如果文章中有 `<!--more-->` 摘要分隔符, 并且分隔符之前有内容, 则将按照手动摘要拆分的方法获得摘要.
+2. 否则, 如果文章前置参数中有摘要变量, 那么将以该值作为摘要.
+3. 否则, 如果文章中没有 `<!--more-->` 摘要分隔符, 则按照自动摘要拆分方法获得摘要.
+4. 如果摘要仍然为空 (例如, 文章中有 `<!--more-->` 摘要分隔符但分隔符之前没有内容, 并且前置参数中没有 `summary`), 则使用描述作为摘要.
+
+也就是说, 描述只是后备选项: 即使文章以空的 `<!--more-->` 摘要分隔符开头, 前置参数中的 `summary` 也优先于描述.
 
 {{< admonition >}}
 不建议在摘要内容中包含富文本块元素, 这会导致渲染错误. 例如代码块, 图片, 表格等.
@@ -236,9 +363,71 @@ resources:
 
 ## 5 Markdown 扩展语法 {#extended-markdown-syntax}
 
-**LoveIt** 主题提供了一些扩展的语法便于你撰写文章.
+**LoveIt** 主题提供了一些扩展的语法便于你撰写内容.
 
-### 图表
+### 代码块 {#code-blocks}
+
+{{< version 0.4.2 >}} 代码块的标题栏中有两个按钮, 读者可以用它们显示或隐藏行号, 以及切换长行是否自动换行.
+按钮高亮表示对应功能已开启.
+
+`lineNos` 和 `wrap` 选项决定了页面加载时代码块的状态.
+代码块的选项会覆盖页面前置参数中的 `code.lineNos` / `code.wrap`,
+后者又会覆盖 [网站配置](../theme-documentation-basics#site-configuration) 中 `[params.page.code]` 下的 `lineNos` / `wrap`.
+默认不显示行号, 并且不自动换行.
+
+````markdown
+```bash {lineNos=true wrap=true}
+echo "这一行很长, 会自动换行而不是横向滚动"
+```
+````
+
+呈现的输出效果如下:
+
+```bash {lineNos=true wrap=true}
+echo "这一行很长, 会自动换行而不是横向滚动: 敏捷的棕色狐狸跳过了懒狗, 敏捷的棕色狐狸跳过了懒狗, 敏捷的棕色狐狸跳过了懒狗, 敏捷的棕色狐狸跳过了懒狗"
+```
+
+[`highlight` shortcode](../theme-documentation-built-in-shortcodes#3-highlight) 在其选项字符串中接受同样的选项, 例如 `"lineNos=true,wrap=true"`.
+
+#### 代码块没有复制按钮 {#copy-code}
+
+默认情况下，展开的代码块会显示复制按钮。看到省略号时，点击标题栏的箭头或语言名称即可展开。
+`maxShownLines` 默认为 50，超过这个行数时，整个代码块会折叠，代码内容仍然完整。
+
+要复现两种状态，在网站的 `hugo.toml` 中设置：
+
+```toml
+[params.page.code]
+  copy = true
+  maxShownLines = 2
+```
+
+将下面两个代码块放入文章正文。文章前置参数中的 `code` 设置优先，请先移除其中的 `copy` 和 `maxShownLines`。
+
+````markdown
+```bash
+echo one
+```
+
+```bash
+echo one
+echo two
+echo three
+```
+````
+
+第一块默认展开，第二块默认折叠。展开第二块，点击复制，粘贴后应有三行。
+如果展开后仍看不到按钮，请在[讨论区](https://github.com/dillonzq/LoveIt/discussions)附上 LoveIt 版本、`hugo version` 输出、完整的代码围栏和能复现问题的最小配置。
+
+### 图表 {#diagrams}
+
+默认情况下, `goat` 和 `mermaid` 代码块会被渲染为图表.
+在 [网站配置](../theme-documentation-basics#site-configuration) 的 `[params.page.code.render]` 下设置 `goat = false` 或 `mermaid = false` (或者在页面前置参数中设置 `code.render.goat` / `code.render.mermaid`) 可以关闭对应的代码块渲染钩子,
+此时该代码块会回退为普通代码块.
+
+{{< version 0.4.2 changed >}} Mermaid 图表默认使用 [Pele](https://pele.run) 渲染.
+在 `[params.page.mermaid]` 下设置 `renderer = "mermaid"` (或者在前置参数中设置 `mermaid.renderer`) 可以改用 Mermaid 库渲染,
+两者的区别见 [mermaid shortcode](../theme-documentation-mermaid-shortcode#renderer).
 
 #### GoAT 图表 (ASCII)
 
@@ -265,6 +454,34 @@ graph TD
     F --> B
 ```
 
+### 提示 (Alert) {#alerts}
+
+{{< version 0.4.0 >}}
+
+以提示类型开头的引用块, 会以和 [`admonition` shortcode](../theme-documentation-extended-shortcodes/#4-admonition) 相同的样式渲染, 支持的类型也相同.
+
+```markdown
+> [!NOTE]
+> 使用默认标题的提示.
+
+> [!TIP] 自定义标题
+> 使用自定义标题的提示.
+
+> [!WARNING]- 默认折叠
+> 在类型后加 `-` 使提示默认折叠, 加 `+` 则保持展开.
+```
+
+呈现的输出效果如下:
+
+> [!NOTE]
+> 使用默认标题的提示.
+
+> [!TIP] 自定义标题
+> 使用自定义标题的提示.
+
+> [!WARNING]- 默认折叠
+> 在类型后加 `-` 使提示默认折叠, 加 `+` 则保持展开.
+
 ### Emoji 支持
 
 这部分内容在 [Emoji 支持页面](../emoji-support/) 中介绍.
@@ -275,8 +492,8 @@ graph TD
 
 **LoveIt** 基于 [$\KaTeX$](https://katex.org/) 提供数学公式的支持.
 
-在你的 [网站配置](../theme-documentation-basics#site-configuration) 中的 `[params.math]` 下面设置属性 `enable = true`,
-并在文章的前置参数中设置属性 `math: true`来启用数学公式的自动渲染.
+在你的 [网站配置](../theme-documentation-basics#site-configuration) 中的 `[params.page.math]` 下面设置属性 `enable = true`,
+并在页面的前置参数中设置属性 `math: true`来启用数学公式的自动渲染.
 **$\KaTeX$** 根据 **特定的分隔符** 来自动渲染公式.
 
 {{< admonition tip >}}
@@ -434,7 +651,7 @@ $$ c = \pm\sqrt{a^2 + b^2} $$
 
 通过这个扩展, 在选择并复制 $\KaTeX$ 渲染的公式时, 会将其 $\LaTeX$ 源代码复制到剪贴板.
 
-在你的 [网站配置](../theme-documentation-basics#site-configuration) 中的 `[params.math]` 下面设置属性 `copyTex = true` 来启用 Copy-tex.
+启用数学公式后, Copy-tex 默认处于开启状态. 在你的 [网站配置](../theme-documentation-basics#site-configuration) 中的 `[params.page.math]` 下面设置属性 `copyTex = false` 可以禁用它.
 
 选择并复制上一节中渲染的公式, 可以发现复制的内容为 $\LaTeX$ 源代码.
 
@@ -442,9 +659,9 @@ $$ c = \pm\sqrt{a^2 + b^2} $$
 
 **[mhchem](https://github.com/Khan/KaTeX/tree/master/contrib/mhchem)** 是一个 **$\KaTeX$** 的插件.
 
-通过这个扩展, 你可以在文章中轻松编写漂亮的化学方程式.
+通过这个扩展, 你可以在页面中轻松编写漂亮的化学方程式.
 
-在你的 [网站配置](../theme-documentation-basics#site-configuration) 中的 `[params.math]` 下面设置属性 `mhchem = true` 来启用 mhchem.
+启用数学公式后, mhchem 默认处于开启状态. 在你的 [网站配置](../theme-documentation-basics#site-configuration) 中的 `[params.page.math]` 下面设置属性 `mhchem = false` 可以禁用它.
 
 ```markdown
 $$ \ce{CO2 + C -> 2 CO} $$
@@ -458,12 +675,35 @@ $$ \ce{CO2 + C -> 2 CO} $$
 
 $$ \ce{Hg^2+ ->[I-] HgI2 ->[I-] [Hg^{II}I4]^2-} $$
 
+#### 服务端渲染
+
+{{< version 0.4.0 >}}
+
+**LoveIt** 主题还提供了一个 [直通渲染钩子 (passthrough render hook)](https://gohugo.io/render-hooks/passthrough/),
+在构建时通过 Hugo 的 [`transform.ToMath`](https://gohugo.io/functions/transform/tomath/) 将公式渲染为 HTML.
+这些公式既不需要上面那些额外的转义字符, 也不需要 JavaScript: 未启用 `[params.page.math]` 时, 包含它们的页面只会加载 $\KaTeX$ 的样式表.
+
+Hugo 不会读取主题中的 `markup` 配置, 所以需要在你自己的 [网站配置](../theme-documentation-basics#site-configuration) 中启用 Goldmark 的 passthrough 扩展:
+
+```toml
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [["\\[", "\\]"], ["$$", "$$"]]
+    inline = [["\\(", "\\)"]]
+```
+
+{{< admonition note >}}
+无论是否启用了 `[params.page.math]`, 这些定界符之间的公式都会在服务端渲染,
+公式有误时构建会失败并给出其位置.
+{{< /admonition >}}
+
 ### 字符注音或者注释 {#ruby}
 
 **LoveIt** 主题支持一种 **字符注音或者注释** Markdown 扩展语法:
 
 ```markdown
-[Hugo]{?^}(一个开源的静态网站生成工具)
+[Hugo]^(一个开源的静态网站生成工具)
 ```
 
 呈现的输出效果如下:
@@ -477,28 +717,28 @@ $$ \ce{Hg^2+ ->[I-] HgI2 ->[I-] [Hg^{II}I4]^2-} $$
 **LoveIt** 主题支持一种 **分数** Markdown 扩展语法:
 
 ```markdown
-[浅色]{?/}[深色]
+[浅色]/[深色]
 
-[99]{?/}[100]
+[99]/[100]
 ```
 
 呈现的输出效果如下:
 
 [浅色]/[深色]
 
-[90]/[100]
+[99]/[100]
 
 ### Font Awesome {#fontawesome}
 
 **LoveIt** 主题使用 [Font Awesome](https://fontawesome.com/) 作为图标库.
-你同样可以在文章中轻松使用这些图标.
+你同样可以在页面中轻松使用这些图标.
 
 从 [Font Awesome 网站](https://fontawesome.com/icons?d=gallery) 上获取所需的图标 `class`.
 
 ```markdown
-去露营啦! {?:}(fas fa-campground): 很快就回来.
+去露营啦! :(fas fa-campground): 很快就回来.
 
-真开心! {?:}(far fa-grin-tears):
+真开心! :(far fa-grin-tears):
 ```
 
 呈现的输出效果如下:
@@ -507,10 +747,17 @@ $$ \ce{Hg^2+ ->[I-] HgI2 ->[I-] [Hg^{II}I4]^2-} $$
 
 真开心! :(far fa-grin-tears):
 
+{{< version 0.4.4 changed >}} 图标会内联为 SVG, 写成 `<i class="fas fa-campground"></i>` 的图标也一样,
+因此页面不会加载 Font Awesome 的样式和字体.
+只有无法内联的图标仍会加载它们: 带有 `fa-spin`, `fa-2x` 等
+[Font Awesome 修饰类](https://docs.fontawesome.com/web/style/basics) 的图标,
+带有 `style` 等其它 HTML 属性的图标, 以及 `raw` 和 `typeit` shortcode 中的图标.
+如果你自己的脚本会向页面添加图标, 请在前置参数中设置 `fontawesomeCSS: true`.
+
 ### 转义字符 {#escape-character}
 
 在某些特殊情况下 (编写这个主题文档时 :(far fa-grin-squint-tears):),
-你的文章内容会与 Markdown 的基本或者扩展语法冲突, 并且无法避免.
+你的内容会与 Markdown 的基本或者扩展语法冲突, 并且无法避免.
 
 转义字符语法可以帮助你渲染出想要的内容:
 
@@ -530,6 +777,11 @@ $$ \ce{Hg^2+ ->[I-] HgI2 ->[I-] [Hg^{II}I4]^2-} $$
 
 {{< admonition tip >}}
 这个方法可以间接解决一个还未解决的 **[Hugo 的 issue](https://github.com/gohugoio/hugo/issues/4978)**.
+{{< /admonition >}}
+
+{{< admonition note >}}
+上标注释、分数与 Font Awesome 扩展语法不再作用于代码块、行内代码、HTML 属性、`<script>`、`<style>`、`<svg>` 和数学公式内部.
+为了兼容已有文章, 转义字符语法 `{{??}X}` 在 0.5.0 之前仍会处理代码块中的内容, 并将从 0.5.0 开始跳过代码块; 在普通 Markdown 代码块中展示 shortcode 示例请使用 Hugo 原生的 `{{</*/* name */*/>}}` 写法 (注意: 在 `admonition` 等会二次渲染正文的 shortcode 内部嵌套展示 shortcode 时不适用单层注释写法).
 {{< /admonition >}}
 
 另一个例子是:

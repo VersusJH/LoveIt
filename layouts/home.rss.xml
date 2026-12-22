@@ -10,7 +10,7 @@
             {{- .Site.Params.description | default .Site.Title -}}
         </description>
         <generator>Hugo -- gohugo.io</generator>
-        {{- with .Site.LanguageCode -}}
+        {{- with (partialCached "function/language.html" .Site .Site.Language.Lang).locale -}}
             <language>
                 {{- . -}}
             </language>
@@ -36,7 +36,7 @@
         {{ with .OutputFormats.Get "RSS" }}
             {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
         {{ end }}
-        {{- range where .Site.RegularPages "Type" "posts" | first (.Site.Params.home.rss | default 10) -}}
+        {{- range partial "function/home-pages.html" . | first (.Site.Params.home.rss | default 10) -}}
             {{- dict "Page" . "Site" .Site | partial "rss/item.html" -}}
         {{- end -}}
     </channel>

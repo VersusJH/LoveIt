@@ -1,3 +1,5 @@
+@use "sass:color";
+
 .admonition {
   position: relative;
   margin: 1rem 0;
@@ -15,14 +17,14 @@
     padding: .5rem 0;
   }
 
-  i.icon {
+  .admonition-icon {
     font-size: 0.85rem;
     position: absolute;
     top: .6rem;
     left: .4rem;
   }
 
-  i.details-icon {
+  .details-icon {
     position: absolute;
     top: .6rem;
     right: .3rem;
@@ -34,16 +36,16 @@
       border-left-color: $color;
 
       .admonition-title {
-        color: $color;
+        color: var(--admonition-#{$type}-title-color);
         border-bottom-color: $background-color;
-        background-color: opacify($background-color, 0.15);
+        background-color: color.adjust($background-color, $alpha: 0.15);
       }
 
       &.open .admonition-title {
         background-color: $background-color;
       }
 
-      i.icon {
+      .admonition-icon {
         color: $color;
         vertical-align: -0.125em;
       }
@@ -53,16 +55,16 @@
         border-left-color: $color;
 
         .admonition-title {
-          color: $color;
+          color: var(--admonition-#{$type}-title-color);
           border-bottom-color: $background-color;
-          background-color: opacify($background-color, 0.15);
+          background-color: color.adjust($background-color, $alpha: 0.15);
         }
 
         &.open .admonition-title {
           background-color: $background-color;
         }
 
-        i.icon {
+        .admonition-icon {
           color: $color;
           vertical-align: -0.125em;
         }

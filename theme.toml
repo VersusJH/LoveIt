@@ -1,7 +1,7 @@
 name = "LoveIt"
 license = "MIT"
 licenselink = "https://github.com/dillonzq/LoveIt/blob/master/LICENSE"
-description = "A Clean, Elegant but Advanced Hugo Theme for Hugo."
+description = "Write it. Read it. Love it. A clean, elegant and powerful Hugo theme"
 
 homepage = "https://hugoloveit.com"
 demosite = "https://hugoloveit.com"
@@ -23,7 +23,7 @@ features = [
   "SEO Optimized"
 ]
 
-min_version = "0.128.0"
+min_version = "0.146.0"
 
 [author]
   name = "Dillon"

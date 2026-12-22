@@ -3,6 +3,9 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
+[skipToContent]
+other = "Langsung ke konten utama"
+
 [backToTop]
 other = "Kembali ke Atas"
 
@@ -43,6 +46,18 @@ other = "Pilih Bahasa"
 
 [switchTheme]
 other = "Ganti Tema"
+
+[themeAuto]
+other = "Otomatis"
+
+[themeLight]
+other = "Terang"
+
+[themeDark]
+other = "Gelap"
+
+[menu]
+other = "Menu"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -51,20 +66,53 @@ other = "Dipersembahkan oleh {{ .Hugo }} | Tema - {{ .Theme }}"
 # === partials/footer.html ===
 
 # === partials/comment.html ===
-[valineLang]
-other = "en"
-
-[valinePlaceholder]
-other = "Komentar Anda ..."
-
-[facebookLanguageCode]
-other = "id_ID"
-
 [giscusLang]
 other = "id"
 
 [walineLang]
-other = "en"
+other = "id"
+
+[twikooLang]
+other = "id-ID"
+
+[twikooComment]
+other = "Komentar Anda"
+
+[twikooLike]
+other = "Suka"
+
+[twikooDislike]
+other = "Tidak suka"
+
+[twikooReply]
+other = "Balas"
+
+[twikooDelete]
+other = "Hapus"
+
+[twikooMarkdown]
+other = "Mendukung Markdown"
+
+[mastodonPrompt]
+other = "Balas {{ .Post }} dari akun Mastodon atau akun Fediverse lainnya untuk berkomentar."
+
+[mastodonPost]
+other = "postingan ini"
+
+[mastodonLoading]
+other = "Memuat komentar…"
+
+[mastodonEmpty]
+other = "Belum ada komentar."
+
+[mastodonError]
+other = "Komentar tidak dapat dimuat."
+
+[mastodonSensitive]
+other = "Konten sensitif"
+
+[mastodonAttachment]
+other = "Lampiran"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -83,11 +131,20 @@ other = "Batal"
 [noResultsFound]
 other = "Hasil tidak ditemukan"
 
-[lunrLanguageCode]
-other = "en"
+[searchResults]
+other = "Hasil pencarian"
+
+[searchSlashShortcut]
+other = "Tekan / untuk membuka pencarian"
 
 [copyToClipboard]
 other = "Salin ke papan klip"
+
+[codeLineNumbers]
+other = "Nomor baris"
+
+[codeWrap]
+other = "Bungkus baris"
 
 [cookieconsentMessage]
 other = "Situs ini menggunakan Cookies untuk meningkatkan pengalaman Anda."
@@ -97,6 +154,21 @@ other = "Mengerti!"
 
 [cookieconsentLink]
 other = "Pelajari lebih lanjut"
+
+[zoomIn]
+other = "Perbesar"
+
+[zoomOut]
+other = "Perkecil"
+
+[resetZoom]
+other = "Atur ulang zoom"
+
+[mapZoomHint]
+other = "Gunakan {{ .Key }} + gulir untuk memperbesar atau memperkecil peta"
+
+[mapMoveHint]
+other = "Gunakan dua jari untuk menggerakkan peta"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -134,14 +206,23 @@ other = "Diperbarui pada {{ .Date }}"
 [readMarkdown]
 other = "Baca Markdown"
 
+[originallyPublishedAt]
+other = "Awalnya diterbitkan di {{ .Link }}"
+
 [back]
 other = "Kembali"
 
 [home]
 other = "Beranda"
 
+[pages]
+other = "Halaman"
+
 [readMore]
 other = "Baca Selengkapnya"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -202,4 +283,14 @@ other = "BERUBAH"
 
 [deleted]
 other = "DIHAPUS"
+
+[deprecated]
+other = "USANG"
 # === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Dicentang"
+
+[taskUnchecked]
+other = "Tidak dicentang"

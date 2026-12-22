@@ -3,6 +3,9 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
+[skipToContent]
+other = "Saltar al contenido principal"
+
 [backToTop]
 other = "Volver arriba"
 
@@ -43,6 +46,18 @@ other = "Selecciona el lenguage"
 
 [switchTheme]
 other = "Cambia el tema"
+
+[themeAuto]
+other = "Automático"
+
+[themeLight]
+other = "Claro"
+
+[themeDark]
+other = "Oscuro"
+
+[menu]
+other = "Menú"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -51,20 +66,53 @@ other = "Con la tecnología de {{ .Hugo }} | Tema - {{ .Theme }}"
 # === partials/footer.html ===
 
 # === partials/comment.html ===
-[valineLang]
-other = "en"
-
-[valinePlaceholder]
-other = "Tu comentario ..."
-
-[facebookLanguageCode]
-other = "es_MX"
-
 [giscusLang]
 other = "es"
 
 [walineLang]
+other = "es"
+
+[twikooLang]
 other = "en"
+
+[twikooComment]
+other = "Tu comentario"
+
+[twikooLike]
+other = "Me gusta"
+
+[twikooDislike]
+other = "No me gusta"
+
+[twikooReply]
+other = "Responder"
+
+[twikooDelete]
+other = "Eliminar"
+
+[twikooMarkdown]
+other = "Se admite Markdown"
+
+[mastodonPrompt]
+other = "Responde a {{ .Post }} desde una cuenta de Mastodon u otra del Fediverso para comentar."
+
+[mastodonPost]
+other = "esta publicación"
+
+[mastodonLoading]
+other = "Cargando comentarios…"
+
+[mastodonEmpty]
+other = "Aún no hay comentarios."
+
+[mastodonError]
+other = "No se pudieron cargar los comentarios."
+
+[mastodonSensitive]
+other = "Contenido sensible"
+
+[mastodonAttachment]
+other = "Archivo adjunto"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -83,14 +131,20 @@ other = "Cancelar"
 [noResultsFound]
 other = "No se encontraron resultados"
 
-[lunrLanguageCode]
-other = "es"
+[searchResults]
+other = "Resultados de búsqueda"
 
-[lunrLanguageLib]
-other = "lib/lunr/lunr.es.js"
+[searchSlashShortcut]
+other = "Pulsa / para abrir la búsqueda"
 
 [copyToClipboard]
 other = "Copiar al portapapeles"
+
+[codeLineNumbers]
+other = "Números de línea"
+
+[codeWrap]
+other = "Ajuste de línea"
 
 [cookieconsentMessage]
 other = "Este sitio web utiliza Cookies para mejorar su experiencia."
@@ -100,6 +154,21 @@ other = "De acuerdo"
 
 [cookieconsentLink]
 other = "Aprende más"
+
+[zoomIn]
+other = "Acercar"
+
+[zoomOut]
+other = "Alejar"
+
+[resetZoom]
+other = "Restablecer zoom"
+
+[mapZoomHint]
+other = "Usa {{ .Key }} + desplazamiento para acercar o alejar el mapa"
+
+[mapMoveHint]
+other = "Usa dos dedos para mover el mapa"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -137,14 +206,23 @@ other = "Actualizado el {{ .Date }}"
 [readMarkdown]
 other = "Leer Markdown"
 
+[originallyPublishedAt]
+other = "Publicado originalmente en {{ .Link }}"
+
 [back]
 other = "Regresar"
 
 [home]
 other = "Inicio"
 
+[pages]
+other = "Páginas"
+
 [readMore]
 other = "Leer más"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -205,4 +283,14 @@ other = "MODIFICADO"
 
 [deleted]
 other = "ELIMINADO"
+
+[deprecated]
+other = "OBSOLETO"
 # === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Marcado"
+
+[taskUnchecked]
+other = "No marcado"

@@ -3,6 +3,9 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
+[skipToContent]
+other = "Salta al contingut principal"
+
 [backToTop]
 other = "Torna a L'inici"
 
@@ -43,6 +46,18 @@ other = "Escolliu L'idioma"
 
 [switchTheme]
 other = "Canvia Tema"
+
+[themeAuto]
+other = "Automàtic"
+
+[themeLight]
+other = "Clar"
+
+[themeDark]
+other = "Fosc"
+
+[menu]
+other = "Menú"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -51,20 +66,53 @@ other = "Impulsat per {{ .Hugo }} | Tema - {{ .Theme }}"
 # === partials/footer.html ===
 
 # === partials/comment.html ===
-[valineLang]
-other = "en"
-
-[valinePlaceholder]
-other = "El teu comentari ..."
-
-[facebookLanguageCode]
-other = "ca_ES"
-
 [giscusLang]
 other = "en"
 
 [walineLang]
 other = "en"
+
+[twikooLang]
+other = "en"
+
+[twikooComment]
+other = "El teu comentari"
+
+[twikooLike]
+other = "M'agrada"
+
+[twikooDislike]
+other = "No m'agrada"
+
+[twikooReply]
+other = "Respon"
+
+[twikooDelete]
+other = "Suprimeix"
+
+[twikooMarkdown]
+other = "Admet Markdown"
+
+[mastodonPrompt]
+other = "Respon a {{ .Post }} des d’un compte de Mastodon o d’un altre servidor del Fedivers per comentar."
+
+[mastodonPost]
+other = "aquesta publicació"
+
+[mastodonLoading]
+other = "S’estan carregant els comentaris…"
+
+[mastodonEmpty]
+other = "Encara no hi ha comentaris."
+
+[mastodonError]
+other = "No s’han pogut carregar els comentaris."
+
+[mastodonSensitive]
+other = "Contingut sensible"
+
+[mastodonAttachment]
+other = "Fitxer adjunt"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -83,11 +131,20 @@ other = "Cancel·lar"
 [noResultsFound]
 other = "Sense resultats"
 
-[lunrLanguageCode]
-other = "ca"
+[searchResults]
+other = "Resultats de la cerca"
+
+[searchSlashShortcut]
+other = "Prem / per obrir la cerca"
 
 [copyToClipboard]
 other = "Copiar al portapapers"
+
+[codeLineNumbers]
+other = "Números de línia"
+
+[codeWrap]
+other = "Ajust de línia"
 
 [cookieconsentMessage]
 other = "Aquest lloc web utilitza cookies per millorar la teva experiència."
@@ -97,6 +154,21 @@ other = "Entenc!"
 
 [cookieconsentLink]
 other = "Més informació"
+
+[zoomIn]
+other = "Amplia"
+
+[zoomOut]
+other = "Redueix"
+
+[resetZoom]
+other = "Restableix el zoom"
+
+[mapZoomHint]
+other = "Fes servir {{ .Key }} + desplaçament per fer zoom al mapa"
+
+[mapMoveHint]
+other = "Fes servir dos dits per moure el mapa"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -134,14 +206,23 @@ other = "Actualitzat el {{ .Date }}"
 [readMarkdown]
 other = "Llegeix Markdown"
 
+[originallyPublishedAt]
+other = "Publicat originalment a {{ .Link }}"
+
 [back]
 other = "Tornar"
 
 [home]
 other = "Inici"
 
+[pages]
+other = "Pàgines"
+
 [readMore]
 other = "Llegeix Més"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -202,4 +283,14 @@ other = "CANVIAT"
 
 [deleted]
 other = "SUPRIMIT"
+
+[deprecated]
+other = "OBSOLET"
 # === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Marcat"
+
+[taskUnchecked]
+other = "No marcat"

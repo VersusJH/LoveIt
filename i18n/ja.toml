@@ -2,6 +2,9 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
+[skipToContent]
+other = "メインコンテンツへスキップ"
+
 [backToTop]
 other = "ページのトップへ"
 
@@ -42,6 +45,18 @@ other = "言語を選択"
 
 [switchTheme]
 other = "テーマの切り替え"
+
+[themeAuto]
+other = "自動"
+
+[themeLight]
+other = "ライト"
+
+[themeDark]
+other = "ダーク"
+
+[menu]
+other = "メニュー"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -50,20 +65,53 @@ other = "Powered by {{ .Hugo }} | テーマ - {{ .Theme }}"
 # === partials/footer.html ===
 
 # === partials/comment.html ===
-[valineLang]
-other = "ja"
-
-[valinePlaceholder]
-other = "コメント ..."
-
-[facebookLanguageCode]
-other = "ja_JP"
-
 [giscusLang]
 other = "ja"
 
 [walineLang]
-other = "ja"
+other = "jp"
+
+[twikooLang]
+other = "ja-JP"
+
+[twikooComment]
+other = "コメント"
+
+[twikooLike]
+other = "高評価"
+
+[twikooDislike]
+other = "低評価"
+
+[twikooReply]
+other = "返信"
+
+[twikooDelete]
+other = "削除"
+
+[twikooMarkdown]
+other = "Markdown に対応しています"
+
+[mastodonPrompt]
+other = "Mastodon などの Fediverse アカウントから{{ .Post }}に返信すると、コメントできます。"
+
+[mastodonPost]
+other = "この投稿"
+
+[mastodonLoading]
+other = "コメントを読み込んでいます…"
+
+[mastodonEmpty]
+other = "まだコメントはありません。"
+
+[mastodonError]
+other = "コメントを読み込めませんでした。"
+
+[mastodonSensitive]
+other = "センシティブな内容"
+
+[mastodonAttachment]
+other = "添付ファイル"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -82,17 +130,20 @@ other = "キャンセル"
 [noResultsFound]
 other = "見つかりませんでした"
 
-[lunrLanguageCode]
-other = "ja"
+[searchResults]
+other = "検索結果"
 
-[lunrLanguageLib]
-other = "lib/lunr/lunr.ja.js"
-
-[lunrSegmentitLib]
-other = "lib/lunr/lunr.segmentit.js"
+[searchSlashShortcut]
+other = "/ キーで検索を開く"
 
 [copyToClipboard]
 other = "クリップボードにコピー"
+
+[codeLineNumbers]
+other = "行番号"
+
+[codeWrap]
+other = "折り返し"
 
 [cookieconsentMessage]
 other = "このサイトではユーザー体験を向上させるために Cookie を使用しています。"
@@ -102,6 +153,21 @@ other = "OK"
 
 [cookieconsentLink]
 other = "もっと詳しく"
+
+[zoomIn]
+other = "拡大"
+
+[zoomOut]
+other = "縮小"
+
+[resetZoom]
+other = "ズームをリセット"
+
+[mapZoomHint]
+other = "地図を拡大・縮小するには {{ .Key }} キーを押しながらスクロールしてください"
+
+[mapMoveHint]
+other = "地図を移動するには 2 本の指で操作してください"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -139,14 +205,23 @@ other = "更新日 {{ .Date }}"
 [readMarkdown]
 other = "マークダウンを見る"
 
+[originallyPublishedAt]
+other = "初出: {{ .Link }}"
+
 [back]
 other = "戻る"
 
 [home]
 other = "ホーム"
 
+[pages]
+other = "ページ"
+
 [readMore]
 other = "続きを読む"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}：{{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -211,3 +286,10 @@ other = "削除"
 [deprecated]
 other = "非推奨"
 # === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "チェック済み"
+
+[taskUnchecked]
+other = "未チェック"

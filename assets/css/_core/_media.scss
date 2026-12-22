@@ -16,11 +16,7 @@
   }
 
   #header-desktop .header-wrapper {
-    padding-right: 1rem;
-  }
-
-  .search-dropdown.desktop {
-    right: 1rem;
+    padding-inline-end: 1rem;
   }
 }
 
@@ -38,7 +34,7 @@
   }
 
   #header-desktop .header-wrapper {
-    padding-left: 1rem;
+    padding-inline-start: 1rem;
   }
 }
 

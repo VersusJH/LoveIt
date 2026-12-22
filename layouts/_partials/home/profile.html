@@ -5,6 +5,11 @@
         {{- $avatar = md5 . | printf "https://www.gravatar.com/avatar/%v?s=240&d=mp" -}}
     {{- end -}}
     {{- if $avatar -}}
+        {{- /* The avatar is 6rem wide above the posts, else 8rem: copies for 1x, 2x and 3x screens. */ -}}
+        {{- $sizes := cond (ne .Site.Params.home.posts.enable false) "6rem" "8rem" -}}
+        {{- $widths := cond (eq $sizes "6rem") (slice 96 192 288) (slice 128 256 384) -}}
+        {{- $alt := $profile.title | plainify | htmlUnescape | strings.TrimSpace | default .Site.Title -}}
+        {{- $image := dict "Src" $avatar "Alt" $alt "Resources" .Resources "Eager" true "Sizes" $sizes "Widths" $widths -}}
         <div class="home-avatar">
             {{- $menus := $.Site.Menus.main | default slice -}}
             {{- with index $menus 0 -}}
@@ -12,18 +17,18 @@
                 {{- with .Page -}}
                     {{- $url = .RelPermalink -}}
                 {{- end -}}
-                <a href="{{ $url }}"{{ with .Title | default .Name }} title="{{ . }}"{{ end }}{{ if (urls.Parse $url).Host }} rel="noopener noreffer" target="_blank"{{ end }}>
-                    {{- dict "Src" $avatar | partial "plugin/img.html" -}}
+                <a href="{{ $url }}"{{ with .Title | default .Name }} title="{{ . }}"{{ end }}{{ if (urls.Parse $url).Host }} rel="noopener noreferrer" target="_blank"{{ end }}>
+                    {{- partial "plugin/img.html" $image -}}
                 </a>
             {{- else -}}
-                {{- dict "Src" $avatar | partial "plugin/img.html" -}}
+                {{- partial "plugin/img.html" $image -}}
             {{- end -}}
         </div>
     {{- end -}}
 
     {{- with $profile.title -}}
         <h1 class="home-title">
-            {{- . | safeHTML -}}
+            {{- partial "function/icons.html" . | safeHTML -}}
         </h1>
     {{- end -}}
 
@@ -34,68 +39,28 @@
                 <div id="{{ $id }}" class="typeit"></div>
                 {{- dict $id (slice $id) | dict "typeitMap" | merge ($.Scratch.Get "this") | $.Scratch.Set "this" -}}
             {{- else -}}
-                {{- . | safeHTML -}}
+                {{- partial "function/icons.html" . | safeHTML -}}
             {{- end -}}
         </div>
     {{- end -}}
 
+    {{- with $profile.extra -}}
+        <p class="home-extra{{ if not $profile.extraItalic }} no-italic{{ end }}">
+            {{- partial "function/icons.html" . | safeHTML -}}
+        </p>
+    {{- end -}}
+
     {{- if $profile.social -}}
         <div class="links">
-            {{- $socialMap := resources.Get "data/social.yml" | transform.Unmarshal -}}
-            {{- $socialArr := slice -}}
-            {{- range $key, $value := .Site.Params.social -}}
-                {{- $social := $key | lower | index $socialMap | default dict -}}
-                {{- with $social.Alias -}}
-                    {{- $social = index $socialMap . | default dict -}}
-                {{- end -}}
-                {{- if $value -}}
-                    {{- if reflect.IsMap $value -}}
-                        {{- with $value.weight -}}
-                            {{- $social = dict "Weight" . | merge $social -}}
-                        {{- end -}}
-                        {{- with $value.prefix -}}
-                            {{- $social = dict "Prefix" . | merge $social -}}
-                        {{- end -}}
-                        {{- with index $value "template" -}}
-                            {{- $social = dict "Template" . | merge $social -}}
-                        {{- end -}}
-                        {{- with $value.id -}}
-                            {{- $social = dict "Id" . | merge $social -}}
-                        {{- end -}}
-                        {{- with $value.url -}}
-                            {{- $social = dict "Url" . | merge $social -}}
-                        {{- end -}}
-                        {{- with $value.title -}}
-                            {{- $social = dict "Title" . | merge $social -}}
-                        {{- end -}}
-                        {{- with $value.newtab -}}
-                            {{- $social = dict "Newtab" . | merge $social -}}
-                        {{- end -}}
-                        {{- with $value.icon -}}
-                            {{- $social = dict "Icon" . | merge $social -}}
-                        {{- end -}}
-                        {{- with $value.rel -}}
-                            {{- $social = dict "Rel" . | merge $social -}}
-                        {{- end -}}
-                    {{- else if ne $value true -}}
-                        {{- $social = dict "Id" $value | merge $social -}}
-                    {{- end -}}
-                    {{- if $social.Icon.Simpleicons -}}
-                        {{- $prefix := ($.Scratch.Get "cdn" | default dict).simpleIconsPrefix -}}
-                        {{- $social = dict "Prefix" $prefix | dict "Icon" | merge $social -}}
-                    {{- end -}}
-                    {{- $socialArr = $socialArr | append $social -}}
-                {{- end -}}
-            {{- end -}}
-            {{- range sort $socialArr "Weight" -}}
+            {{- range partial "function/social.html" . -}}
                 {{- partial "plugin/social.html" . -}}
             {{- end -}}
         </div>
     {{- end -}}
 
     {{- with $profile.disclaimer -}}
-        <h3 class="home-disclaimer">
-            {{- . | safeHTML -}}
-        </h3>
+        <p class="home-disclaimer">
+            {{- partial "function/icons.html" . | safeHTML -}}
+        </p>
     {{- end -}}
 </div>

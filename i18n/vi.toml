@@ -3,6 +3,9 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
+[skipToContent]
+other = "Chuyển đến nội dung chính"
+
 [backToTop]
 other = "Lên trên"
 
@@ -43,6 +46,18 @@ other = "Chọn Ngôn ngữ"
 
 [switchTheme]
 other = "Đổi chủ đề"
+
+[themeAuto]
+other = "Tự động"
+
+[themeLight]
+other = "Sáng"
+
+[themeDark]
+other = "Tối"
+
+[menu]
+other = "Menu"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -51,20 +66,53 @@ other = "Cung cấp bởi {{ .Hugo }} | Chủ đề - {{ .Theme }}"
 # === partials/footer.html ===
 
 # === partials/comment.html ===
-[valineLang]
-other = "en"
-
-[valinePlaceholder]
-other = "Bình luận của bạn ..."
-
-[facebookLanguageCode]
-other = "vi"
-
 [giscusLang]
 other = "vi"
 
 [walineLang]
-other = "en"
+other = "vi"
+
+[twikooLang]
+other = "vi-VN"
+
+[twikooComment]
+other = "Bình luận của bạn"
+
+[twikooLike]
+other = "Thích"
+
+[twikooDislike]
+other = "Không thích"
+
+[twikooReply]
+other = "Trả lời"
+
+[twikooDelete]
+other = "Xóa"
+
+[twikooMarkdown]
+other = "Hỗ trợ Markdown"
+
+[mastodonPrompt]
+other = "Trả lời {{ .Post }} từ tài khoản Mastodon hoặc tài khoản Fediverse khác để bình luận."
+
+[mastodonPost]
+other = "bài đăng này"
+
+[mastodonLoading]
+other = "Đang tải bình luận…"
+
+[mastodonEmpty]
+other = "Chưa có bình luận nào."
+
+[mastodonError]
+other = "Không thể tải bình luận."
+
+[mastodonSensitive]
+other = "Nội dung nhạy cảm"
+
+[mastodonAttachment]
+other = "Tệp đính kèm"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -83,14 +131,20 @@ other = "Huỷ"
 [noResultsFound]
 other = "Không tìm thấy"
 
-[lunrLanguageCode]
-other = "vi"
+[searchResults]
+other = "Kết quả tìm kiếm"
 
-[lunrLanguageLib]
-other = "lib/lunr/lunr.vi.js"
+[searchSlashShortcut]
+other = "Nhấn / để mở tìm kiếm"
 
 [copyToClipboard]
 other = "Sao chép vào bộ nhớ tạm"
+
+[codeLineNumbers]
+other = "Số dòng"
+
+[codeWrap]
+other = "Ngắt dòng"
 
 [cookieconsentMessage]
 other = "Trang web này sử dụng Cookies để cải thiện trải nghiệm của bạn."
@@ -100,6 +154,21 @@ other = "Đã hiểu!"
 
 [cookieconsentLink]
 other = "Tìm hiểu thêm"
+
+[zoomIn]
+other = "Phóng to"
+
+[zoomOut]
+other = "Thu nhỏ"
+
+[resetZoom]
+other = "Đặt lại thu phóng"
+
+[mapZoomHint]
+other = "Dùng {{ .Key }} + cuộn để thu phóng bản đồ"
+
+[mapMoveHint]
+other = "Dùng hai ngón tay để di chuyển bản đồ"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -137,14 +206,23 @@ other = "Cập nhật ngày {{ .Date }}"
 [readMarkdown]
 other = "Đọc với định dạng Markdown"
 
+[originallyPublishedAt]
+other = "Đăng lần đầu tại {{ .Link }}"
+
 [back]
 other = "Quay lại"
 
 [home]
 other = "Trang chủ"
 
+[pages]
+other = "Trang"
+
 [readMore]
 other = "Đọc thêm"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -205,4 +283,14 @@ other = "THAY ĐỔI"
 
 [deleted]
 other = "XOÁ"
+
+[deprecated]
+other = "LỖI THỜI"
 # === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Đã chọn"
+
+[taskUnchecked]
+other = "Chưa chọn"

@@ -3,6 +3,9 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
+[skipToContent]
+other = "ข้ามไปยังเนื้อหาหลัก"
+
 [backToTop]
 other = "กลับไปด้านบนสุด"
 
@@ -43,6 +46,18 @@ other = "เลือกภาษา"
 
 [switchTheme]
 other = "เปลี่ยนธีม"
+
+[themeAuto]
+other = "อัตโนมัติ"
+
+[themeLight]
+other = "สว่าง"
+
+[themeDark]
+other = "มืด"
+
+[menu]
+other = "เมนู"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -51,20 +66,53 @@ other = "เว็บนี้สร้างโดย {{ .Hugo }} | ธีม -
 # === partials/footer.html ===
 
 # === partials/comment.html ===
-[valineLang]
-other = "en"
-
-[valinePlaceholder]
-other = "ความคิดเห็นของคุณ ..."
-
-[facebookLanguageCode]
-other = "th_TH"
-
 [giscusLang]
 other = "en"
 
 [walineLang]
 other = "en"
+
+[twikooLang]
+other = "en"
+
+[twikooComment]
+other = "ความคิดเห็นของคุณ"
+
+[twikooLike]
+other = "ถูกใจ"
+
+[twikooDislike]
+other = "ไม่ถูกใจ"
+
+[twikooReply]
+other = "ตอบกลับ"
+
+[twikooDelete]
+other = "ลบ"
+
+[twikooMarkdown]
+other = "รองรับ Markdown"
+
+[mastodonPrompt]
+other = "ตอบกลับ{{ .Post }}จากบัญชี Mastodon หรือบัญชีเฟดิเวิร์สอื่นเพื่อแสดงความคิดเห็น"
+
+[mastodonPost]
+other = "โพสต์นี้"
+
+[mastodonLoading]
+other = "กำลังโหลดความคิดเห็น…"
+
+[mastodonEmpty]
+other = "ยังไม่มีความคิดเห็น"
+
+[mastodonError]
+other = "ไม่สามารถโหลดความคิดเห็นได้"
+
+[mastodonSensitive]
+other = "เนื้อหาละเอียดอ่อน"
+
+[mastodonAttachment]
+other = "ไฟล์แนบ"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -83,14 +131,20 @@ other = "ยกเลิก"
 [noResultsFound]
 other = "ไม่พบเนื้อหา"
 
-[lunrLanguageCode]
-other = "th"
+[searchResults]
+other = "ผลการค้นหา"
 
-[lunrLanguageLib]
-other = "lib/lunr/lunr.th.js"
+[searchSlashShortcut]
+other = "กด / เพื่อเปิดการค้นหา"
 
 [copyToClipboard]
 other = "คัดลอกไปยังคลิปบอร์ด"
+
+[codeLineNumbers]
+other = "หมายเลขบรรทัด"
+
+[codeWrap]
+other = "ตัดบรรทัด"
 
 [cookieconsentMessage]
 other = "เว็บไซต์นี้มีการใช้คุกกี้เพื่อปรับปรุงประสิทธิภาพการแสดงผล."
@@ -100,6 +154,21 @@ other = "เข้าใจแล้ว!"
 
 [cookieconsentLink]
 other = "เรียนรู้เพิ่มเติม"
+
+[zoomIn]
+other = "ขยาย"
+
+[zoomOut]
+other = "ย่อ"
+
+[resetZoom]
+other = "รีเซ็ตการซูม"
+
+[mapZoomHint]
+other = "กด {{ .Key }} ค้างไว้แล้วเลื่อนเพื่อซูมแผนที่"
+
+[mapMoveHint]
+other = "ใช้ 2 นิ้วเพื่อเลื่อนแผนที่"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -137,14 +206,23 @@ other = "ปรับปรุงล่าสุดเมื่อ {{ .Date }}"
 [readMarkdown]
 other = "ดูโค้ด Markdown ของหน้านี้"
 
+[originallyPublishedAt]
+other = "เผยแพร่ครั้งแรกที่ {{ .Link }}"
+
 [back]
 other = "กลับ"
 
 [home]
 other = "หน้าหลัก"
 
+[pages]
+other = "หน้า"
+
 [readMore]
 other = "อ่านเพิ่มเติม"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -205,4 +283,14 @@ other = "เปลี่ยนแปลง"
 
 [deleted]
 other = "ลบ"
+
+[deprecated]
+other = "เลิกใช้"
 # === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "เลือกแล้ว"
+
+[taskUnchecked]
+other = "ยังไม่ได้เลือก"

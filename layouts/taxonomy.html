@@ -1,5 +1,6 @@
+{{- /* A page without a content file gets a title Hugo generates: translate the name instead. */ -}}
 {{- define "title" -}}
-    {{- .Params.Title | default (T .Data.Plural) | default .Data.Plural | dict "Some" | T "allSome" }} - {{ .Site.Title -}}
+    {{- and .File .Title | default (T .Data.Plural) | default .Data.Plural | dict "Some" | T "allSome" }} - {{ .Site.Title -}}
 {{- end -}}
 
 {{- define "content" -}}
@@ -9,8 +10,8 @@
 
     <div class="page archive">
         {{- /* Title */ -}}
-        <h2 class="single-title animate__animated animate__pulse animate__faster">
-            {{- .Params.Title | default (T $taxonomies) | default $taxonomies | dict "Some" | T "allSome" -}}
+        <h2 class="single-title title-pulse">
+            {{- and .File .Title | default (T $taxonomies) | default $taxonomies | dict "Some" | T "allSome" -}}
         </h2>
 
         {{- /* Default Categories Page */ -}}
@@ -23,7 +24,7 @@
                     <div class="card-item-wrapper">
                         <h3 class="card-item-title">
                             <a href="{{ .RelPermalink }}">
-                                <i class="far fa-folder" aria-hidden="true"></i>&nbsp;{{ .Page.Title }}
+                                {{ dict "Class" "far fa-folder" | partial "plugin/icon.html" }}&nbsp;{{ .Page.Title }}
                             </a>
                         </h3>
                         {{- range first 5 $pages -}}

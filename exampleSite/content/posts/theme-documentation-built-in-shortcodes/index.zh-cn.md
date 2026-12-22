@@ -5,12 +5,13 @@ date: 2020-03-04T16:29:59+08:00
 lastmod: 2020-03-04T16:29:59+08:00
 draft: false
 author: "Dillon"
-authorLink: "https://dillonzq.com"
 description: "Hugo 提供了多个内置的 Shortcodes, 以方便作者保持 Markdown 内容的整洁."
 images: []
 resources:
 - name: "featured-image"
   src: "featured-image.png"
+- name: "featured-image-preview"
+  src: "featured-image-preview.jpg"
 
 tags: ["shortcodes"]
 categories: ["documentation"]
@@ -73,7 +74,9 @@ Hugo 附带了一组预定义的 shortcodes, 它们实现了一些非常常见�
 
 ## 2 gist
 
-[`gist` 的文档](https://gohugo.io/shortcodes/gist/)
+{{< admonition note >}}
+Hugo 在 0.143.0 废弃了自带的 `gist` shortcode, 并在 0.156.0 将其移除. 主题自带了这个 shortcode (`layouts/_shortcodes/gist.html`), 因此它在所有支持的 Hugo 版本上都可以使用. 它只接受位置参数: GitHub 用户名, gist ID 和可选的文件名, 依次排列. 不支持命名参数.
+{{< /admonition >}}
 
 一个 `gist` 示例:
 
@@ -88,12 +91,16 @@ Hugo 附带了一组预定义的 shortcodes, 它们实现了一些非常常见�
 输出的 HTML 看起来像这样:
 
 ```html
-<script type="application/javascript" src="https://gist.github.com/spf13/7896402.js"></script>
+<script src="https://gist.github.com/spf13/7896402.js"></script>
 ```
 
 ## 3 highlight
 
 [`highlight` 的文档](https://gohugo.io/shortcodes/highlight/)
+
+{{< admonition note >}}
+主题重写了这个 shortcode (`layouts/_shortcodes/highlight.html`). 它只接受位置参数: 语言, 以及可选的作为第二个参数的一个选项字符串, 例如 `"lineNos=true,lineNoStart=5"`. {{< version 0.4.2 >}} 也接受主题的 `wrap` 选项, 见 [代码块](../theme-documentation-content#code-blocks). 不支持命名参数, 并且使用的是主题自己的代码块渲染而不是 Hugo 的.
+{{< /admonition >}}
 
 一个 `highlight` 示例:
 
@@ -142,12 +149,12 @@ func main() {
 一个 `param` 示例:
 
 ```markdown
-{{</* param description */>}}
+{{</* param author */>}}
 ```
 
 呈现的输出效果如下:
 
-{{< param description >}}
+{{< param author >}}
 
 ## 6 x
 

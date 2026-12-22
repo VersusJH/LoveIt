@@ -3,6 +3,9 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
+[skipToContent]
+other = "Перейти к основному содержанию"
+
 [backToTop]
 other = "Наверх"
 
@@ -43,6 +46,18 @@ other = "Выбор Языка"
 
 [switchTheme]
 other = "Сменить Тему"
+
+[themeAuto]
+other = "Авто"
+
+[themeLight]
+other = "Светлая"
+
+[themeDark]
+other = "Тёмная"
+
+[menu]
+other = "Меню"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -51,20 +66,53 @@ other = "Сделано {{ .Hugo }} | Тема - {{ .Theme }}"
 # === partials/footer.html ===
 
 # === partials/comment.html ===
-[valineLang]
-other = "en"
-
-[valinePlaceholder]
-other = "Ваш комментарий ..."
-
-[facebookLanguageCode]
-other = "ru_RU"
-
 [giscusLang]
 other = "ru"
 
 [walineLang]
 other = "ru-RU"
+
+[twikooLang]
+other = "en"
+
+[twikooComment]
+other = "Ваш комментарий"
+
+[twikooLike]
+other = "Нравится"
+
+[twikooDislike]
+other = "Не нравится"
+
+[twikooReply]
+other = "Ответить"
+
+[twikooDelete]
+other = "Удалить"
+
+[twikooMarkdown]
+other = "Поддерживается Markdown"
+
+[mastodonPrompt]
+other = "Ответьте на {{ .Post }} из аккаунта Mastodon или другого сервера Федиверса, чтобы оставить комментарий."
+
+[mastodonPost]
+other = "этот пост"
+
+[mastodonLoading]
+other = "Загрузка комментариев…"
+
+[mastodonEmpty]
+other = "Комментариев пока нет."
+
+[mastodonError]
+other = "Не удалось загрузить комментарии."
+
+[mastodonSensitive]
+other = "Деликатный контент"
+
+[mastodonAttachment]
+other = "Вложение"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -83,14 +131,20 @@ other = "Отменить"
 [noResultsFound]
 other = "Результатов не найдено"
 
-[lunrLanguageCode]
-other = "ru"
+[searchResults]
+other = "Результаты поиска"
 
-[lunrLanguageLib]
-other = "lib/lunr/lunr.ru.js"
+[searchSlashShortcut]
+other = "Открывать поиск клавишей /"
 
 [copyToClipboard]
 other = "Копировать в буфер обмена"
+
+[codeLineNumbers]
+other = "Номера строк"
+
+[codeWrap]
+other = "Перенос строк"
 
 [cookieconsentMessage]
 other = "Этот сайт использует Cookies для улучшения вашего опыта."
@@ -100,6 +154,21 @@ other = "Согласен"
 
 [cookieconsentLink]
 other = "Учить больше"
+
+[zoomIn]
+other = "Увеличить"
+
+[zoomOut]
+other = "Уменьшить"
+
+[resetZoom]
+other = "Сбросить масштаб"
+
+[mapZoomHint]
+other = "Чтобы изменить масштаб карты, прокручивайте её, удерживая {{ .Key }}"
+
+[mapMoveHint]
+other = "Чтобы переместить карту, используйте два пальца"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -137,14 +206,23 @@ other = "Oбновлена {{ .Date }}"
 [readMarkdown]
 other = "Читать Markdown"
 
+[originallyPublishedAt]
+other = "Впервые опубликовано на {{ .Link }}"
+
 [back]
 other = "Назад"
 
 [home]
 other = "Домой"
 
+[pages]
+other = "Страницы"
+
 [readMore]
 other = "Читать больше"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -205,4 +283,14 @@ other = "ИЗМЕНЕН"
 
 [deleted]
 other = "УДАЛЕН"
+
+[deprecated]
+other = "УСТАРЕЛ"
 # === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "Отмечено"
+
+[taskUnchecked]
+other = "Не отмечено"

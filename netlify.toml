@@ -2,18 +2,24 @@
   publish = "exampleSite/public"
 
     [build.environment]
-      HUGO_VERSION = "0.157.0"
-      HUGO_ENV = "production"
       HUGO_ENABLEGITINFO = "true"
 
+# Production and master read their custom baseURL from HUGO_BASEURL in Netlify UI.
 [context.production]
-  command = "hugo --source exampleSite --theme repo --themesDir ../.. --baseURL ${URL} --gc --minify"
+  command = "npm run build"
 
 [context.deploy-preview]
-  command = "hugo --source exampleSite --theme repo --themesDir ../.. --baseURL ${DEPLOY_PRIME_URL} --gc --minify --buildDrafts"
+  command = "npm run build:preview -- --baseURL ${DEPLOY_PRIME_URL} --buildDrafts"
 
 [context.branch-deploy]
-  command = "hugo --source exampleSite --theme repo --themesDir ../.. --baseURL ${DEPLOY_PRIME_URL} --gc --minify"
+  command = "npm run build:preview -- --baseURL ${DEPLOY_PRIME_URL}"
+
+# Built like production, so that it has comments, but hidden from search engines.
+[context.master]
+  command = "npm run build"
+
+    [context.master.environment]
+      HUGO_PARAMS_PAGE_HIDDENFROMSEARCHENGINES = "true"
 
 [[plugins]]
   package = "netlify-plugin-hugo-cache-resources"
@@ -21,9 +27,3 @@
   [plugins.inputs]
     debug = true
     srcdir = "exampleSite"
-
-[[plugins]]
-  package = "@netlify/plugin-lighthouse"
-
-  [plugins.inputs.settings]
-    preset = "desktop"

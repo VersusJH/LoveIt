@@ -5,7 +5,6 @@ date: 2019-10-01T17:55:28+08:00
 lastmod: 2019-10-01T17:55:28+08:00
 draft: false
 author: "Dillon"
-authorLink: "https://dillonzq.com"
 description: "Guide to emoji usage in Hugo and LoveIt."
 images: []
 resources:
@@ -15,7 +14,6 @@ resources:
 tags: ["emoji"]
 categories: ["Markdown"]
 
-twemoji: false
 lightgallery: true
 ---
 
@@ -30,9 +28,9 @@ To enable emoji globally, set `enableEmoji` to `true` in your [site configuratio
 These begin and end with a **colon** and include the **code** of an emoji:
 
 ```markdown
-Gone camping! {?:}tent: Be back soon.
+Gone camping! :tent: Be back soon.
 
-That is so funny! {?:}joy:
+That is so funny! :joy:
 ```
 
 The rendered output looks like this:

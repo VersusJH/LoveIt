@@ -10,13 +10,27 @@
                         {{- if $.Site.Params.gitRepo -}}
                             {{- with $.GitInfo -}}
                                 &nbsp;<a class="git-hash" href="{{ printf `%v/commit/%v` $.Site.Params.gitRepo .Hash }}" target="_blank" title="commit by {{ .AuthorName }}({{ .AuthorEmail }}) {{ .Hash }}: {{ .Subject }}">
-                                    <i class="fas fa-hashtag" aria-hidden="true"></i>{{- .AbbreviatedHash -}}
+                                    {{ dict "Class" "fas fa-hashtag" | partial "plugin/icon.html" }}{{- .AbbreviatedHash -}}
                                 </a>
                             {{- end -}}
                         {{- end -}}
                     {{- end -}}
                 </span>
             </div>
+            {{- /* The comment system counts the views when it starts, as the reader gets near the comments. */ -}}
+            {{- /* Waline: assets/js/features/comment/waline.js shows the count. Twikoo counts where */ -}}
+            {{- /* #twikoo_visitors is on the page: assets/js/features/comment/twikoo.js. */ -}}
+            {{- $comment := .Scratch.Get "comment" | default dict -}}
+            {{- if in (slice "waline" "twikoo") $comment.type -}}
+                {{- $system := index $comment $comment.type | default dict -}}
+                {{- if eq $system.pageview true -}}
+                    <div class="post-info-mod">
+                        <span class="{{ $comment.type }}-pageview" hidden>
+                            {{ dict "Class" "far fa-eye" | partial "plugin/icon.html" }}&nbsp;<span{{ if eq $comment.type "twikoo" }} id="twikoo_visitors"{{ end }} data-count></span>&nbsp;{{ T "views" -}}
+                        </span>
+                    </div>
+                {{- end -}}
+            {{- end -}}
             {{- if eq .Site.Params.analytics.enable true -}}
             <div id="page-views" class="post-info-mod">
             </div>
@@ -24,7 +38,7 @@
             {{- with $params.license | string -}}
             <div class="post-info-license">
                 <span>
-                    {{- . | safeHTML -}}
+                    {{- partialCached "function/icons.html" . . | safeHTML -}}
                 </span>
             </div>
             {{- end -}}
@@ -52,7 +66,7 @@
     <div class="post-info-more">
         <section class="post-tags">
             {{- with .Params.tags -}}
-                <i class="fas fa-tags" aria-hidden="true"></i>&nbsp;
+                {{ dict "Class" "fas fa-tags" | partial "plugin/icon.html" }}&nbsp;
                 {{- range $index, $value := . -}}
                     {{- if gt $index 0 }},&nbsp;{{ end -}}
                     {{- $tag := partialCached "function/path.html" $value $value | printf "/tags/%v" | $.Site.GetPage -}}
@@ -61,7 +75,7 @@
             {{- end -}}
         </section>
         <section>
-            <span><a href="javascript:void(0);" onclick="window.history.back();">{{ T "back" }}</a></span>&nbsp;|&nbsp;<span><a href="{{ .Site.Home.RelPermalink }}">{{ T "home" }}</a></span>
+            <span><button type="button" class="link-like" onclick="window.history.back();">{{ T "back" }}</button></span>&nbsp;|&nbsp;<span><a href="{{ .Site.Home.RelPermalink }}">{{ T "home" }}</a></span>
         </section>
     </div>
 
@@ -80,10 +94,10 @@
             {{- $nextPage = .NextInSection -}}
         {{- end -}}
         {{- with $prevPage -}}
-            <a href="{{ .RelPermalink }}" class="prev" rel="prev" title="{{ .Title }}"><i class="fas fa-angle-left" aria-hidden="true"></i>{{ .Title | emojify }}</a>
+            <a href="{{ .RelPermalink }}" class="prev" rel="prev" title="{{ .Title }}">{{ dict "Class" "fas fa-angle-left" | partial "plugin/icon.html" }}{{ .Title | emojify }}</a>
         {{- end -}}
         {{ with $nextPage }}
-            <a href="{{ .RelPermalink }}" class="next" rel="next" title="{{ .Title }}">{{ .Title | emojify }}<i class="fas fa-angle-right" aria-hidden="true"></i></a>
+            <a href="{{ .RelPermalink }}" class="next" rel="next" title="{{ .Title }}">{{ .Title | emojify }}{{ dict "Class" "fas fa-angle-right" | partial "plugin/icon.html" }}</a>
         {{- end -}}
     </div>
 </div>

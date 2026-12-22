@@ -3,6 +3,9 @@
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # === baseof ==
+[skipToContent]
+other = "انتقل إلى المحتوى الرئيسي"
+
 [backToTop]
 other = "الرجوع للأعلى"
 
@@ -43,6 +46,18 @@ other = "إختيار اللغة"
 
 [switchTheme]
 other = "تغيير القالب"
+
+[themeAuto]
+other = "تلقائي"
+
+[themeLight]
+other = "فاتح"
+
+[themeDark]
+other = "داكن"
+
+[menu]
+other = "القائمة"
 # === partials/header.html ===
 
 # === partials/footer.html ===
@@ -51,20 +66,53 @@ other = "يعمل الموقع بنظام {{ .Hugo }} | التصميم مقدم 
 # === partials/footer.html ===
 
 # === partials/comment.html ===
-[valineLang]
-other = "en"
-
-[valinePlaceholder]
-other = "تعليقك..."
-
-[facebookLanguageCode]
-other = "ar_AR"
-
 [giscusLang]
 other = "en"
 
 [walineLang]
 other = "en"
+
+[twikooLang]
+other = "en"
+
+[twikooComment]
+other = "تعليقك"
+
+[twikooLike]
+other = "أعجبني"
+
+[twikooDislike]
+other = "لم يعجبني"
+
+[twikooReply]
+other = "رد"
+
+[twikooDelete]
+other = "حذف"
+
+[twikooMarkdown]
+other = "يدعم Markdown"
+
+[mastodonPrompt]
+other = "للتعليق، ردّ على {{ .Post }} من حساب Mastodon أو حساب آخر في الفديفرس."
+
+[mastodonPost]
+other = "هذا المنشور"
+
+[mastodonLoading]
+other = "جارٍ تحميل التعليقات…"
+
+[mastodonEmpty]
+other = "لا توجد تعليقات بعد."
+
+[mastodonError]
+other = "تعذّر تحميل التعليقات."
+
+[mastodonSensitive]
+other = "محتوى حساس"
+
+[mastodonAttachment]
+other = "مرفق"
 # === partials/comment.html ===
 
 # === partials/assets.html ===
@@ -83,11 +131,20 @@ other = "إلغاء"
 [noResultsFound]
 other = "لا يوجد نتائج"
 
-[lunrLanguageCode]
-other = "ar"
+[searchResults]
+other = "نتائج البحث"
+
+[searchSlashShortcut]
+other = "اضغط / لفتح البحث"
 
 [copyToClipboard]
 other = "نسخ"
+
+[codeLineNumbers]
+other = "أرقام الأسطر"
+
+[codeWrap]
+other = "التفاف الأسطر"
 
 [cookieconsentMessage]
 other = "هذا الموقع يستخدم الكوكيز لتجربة تصفح افضل."
@@ -97,6 +154,21 @@ other = "حسنًا"
 
 [cookieconsentLink]
 other = "معرفة المزيد"
+
+[zoomIn]
+other = "تكبير"
+
+[zoomOut]
+other = "تصغير"
+
+[resetZoom]
+other = "إعادة ضبط التكبير"
+
+[mapZoomHint]
+other = "استخدم {{ .Key }} + التمرير لتكبير الخريطة أو تصغيرها"
+
+[mapMoveHint]
+other = "استخدم إصبعين لتحريك الخريطة"
 # === partials/assets.html ===
 
 # === partials/plugin/share.html ===
@@ -134,14 +206,23 @@ other = "تم التحديث في {{ .Date }}"
 [readMarkdown]
 other = "قراءة نص المارك داون"
 
+[originallyPublishedAt]
+other = "نُشر أصلًا في {{ .Link }}"
+
 [back]
 other = "الرجوع"
 
 [home]
 other = "الرئيسية"
 
+[pages]
+other = "الصفحات"
+
 [readMore]
 other = "قراءة المزيد"
+
+[readMoreTitle]
+other = "{{ .ReadMore }}: {{ .Title }}"
 # === posts/single.html ===
 
 # === 404.html ===
@@ -202,4 +283,14 @@ other = "تم تعديله"
 
 [deleted]
 other = "حُذف"
+
+[deprecated]
+other = "مُهمَل"
 # === shortcodes/version.html ===
+
+# === function/checkbox.html ===
+[taskChecked]
+other = "محدد"
+
+[taskUnchecked]
+other = "غير محدد"
